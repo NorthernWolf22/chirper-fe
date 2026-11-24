@@ -1,0 +1,8 @@
+/* base is intended for styling HTML elements. */
+
+@layer base {
+    button {
+        @apply outline-transparent px-8 py-4 bg-brand-900 text-white tracking-wider;
+        @apply hover:bg-brand-500;
+    }
+}
