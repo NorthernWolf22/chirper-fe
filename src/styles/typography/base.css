@@ -22,7 +22,11 @@
 /* components is intended for styling re-usable classes to prevent repetition */
 @layer components {
     .body-lg {
-        @apply text-lg font-normal text-brand-900;
+        @apply text-lg font-normal text-black;
+    }
+
+    .body-lg--accent {
+        @apply text-lg font-normal text-brand-500;
     }
 
     .h1 {
@@ -30,6 +34,6 @@
     }
 
     .impact {
-        @apply font-league-gothic font-normal tracking-tight text-transparent opacity-40 [-webkit-text-stroke:2px_theme(colors.black)];
+        @apply font-league-gothic font-normal tracking-tight text-black;
     }
 }

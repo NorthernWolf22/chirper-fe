@@ -1,18 +1,20 @@
 /* base is intended for styling HTML elements */
 
 @layer base {
+    /* Purpose: Use for an ordinary link */
     a {
-        @apply inline no-underline text-base text-black ml-10 transition-all duration-200 w-fit;
-        @apply hover:text-brand-500;
+        @apply inline underline text-base text-black transition-all duration-200 w-fit;
+        @apply hover:text-brand-500 hover:no-underline;
         /* @apply focus-visible:outline-none focus-visible:shadow-[0_0_0_0.2rem_white,0_0_0_0.4rem_black]; */
-        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
+        @apply focus-visible:outline-none focus-visible:no-underline focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }
-}
+}   
 
 /* components is intended for styling re-usable classes to prevent repetition */
 @layer components {
+    /* Purpose: Use if you need a link but would like it to look like a button */
     .a--btn {
-        @apply inline-block ml-0 border-brand-900 bg-brand-900 py-2.5 px-12 text-white transition-colors duration-200;
+        @apply inline-block no-underline ml-0 border-brand-900 bg-brand-900 py-2.5 px-12 text-white transition-colors duration-200;
         @apply hover:bg-brand-500;
     }
 }
