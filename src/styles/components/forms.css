@@ -1,0 +1,15 @@
+/* base is intended for styling HTML elements. */
+
+@layer base {
+    /* Purpose: Use for all form labels */
+    label {
+        @apply block font-normal text-black mb-2;
+    }
+    
+    /* Purpose: Use for all form inputs */
+    input {
+        @apply w-full rounded-lg border border-greyscale-500 px-4 py-2.5 placeholder:text-greyscale-700;
+        @apply hover:border-brand-500;
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
+    }    
+}
