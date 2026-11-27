@@ -3,6 +3,7 @@
 import { apiRequest, getCsrfCookie } from '@/lib/api';
 import { useState } from 'react';
 import { registerFormSchema, type RegisterFormData } from '@/lib/validation';
+import { useRouter } from 'next/navigation';
 
 /*
 DEFINING THE TYPE OF THE REGISTER FORM'S DATA STATE
@@ -98,6 +99,7 @@ type LaravelValidationResponse = {
 };
 
 export default function RegisterPage(): React.JSX.Element {
+    const router = useRouter();
     const [formData, setFormData] = useState<RegisterFormData>({
         name: '',
         email: '',
@@ -106,6 +108,7 @@ export default function RegisterPage(): React.JSX.Element {
     })
     const [errors, setErrors] = useState<RegisterFormErrors>({}); //BE laravel 422, for BE error messages for specific form fields (e.g. user registers with already registered email).
     const [formError, setFormError] = useState<string | null>(null); //stores a general error message from the laravel BE (e.g. like unexpected server errors 500, (excludes 422 validation errors))
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
@@ -145,6 +148,7 @@ export default function RegisterPage(): React.JSX.Element {
         }
 
         setErrors({});
+        setLoading(true);
 
         try {
             //retrieve the CSRF cookie from Laravel
@@ -159,7 +163,7 @@ export default function RegisterPage(): React.JSX.Element {
                 body: JSON.stringify(formData),//converts js to json
             });
 
-            //runs if the FE receives a response from the http request but status code indicates it was unsuccessful
+            //FIELD-SPECIFIC ERRORS: runs if the FE receives a response from the http request but status code indicates it was unsuccessful
             //422 = laravel uses this for any BE validation failures
             if (response.status === 422) {
                 //defines the shape of the BE errors
@@ -188,21 +192,25 @@ export default function RegisterPage(): React.JSX.Element {
                 return;
             }
 
-            //runs if the browser successfully received a HTTP response but its status code indicated an unsuccessful request.
+            //GENERAL ERRORS: runs if the browser successfully received a HTTP response but its status code indicated an unsuccessful request.
             //e.g. 400 bad request, 401 unauthorised, 403 forbidden, 404 not found, 422 unprocessable content, 500 internal server error  (except 422)
             if (!response.ok) {
                 setFormError('Unable to register. Please try again');
                 return;
             }
 
-            const userData = await response.json();
+            //REGISTRATION SUCCESS - redirect to home
+            router.push('/');
 
         } catch (error) { 
-            //handles errors that cause execution inside the try block to throw an exception
+            //NETWORK ERRORS: handles errors that cause execution inside the try block to throw an exception
             //main reason this runs is if the FE does not receive a response at all e.g BE not running
             //it also runs when a network connection fails, json parsing fails
             console.error('Registration request failed:', error); //the real error general error received from laravel is logged for the dev
             setFormError('Unable to connect to the server. Please try again.'); //a general 'this didn't work' message is shown to the user
+        } finally {
+            //loading resets to false after the try catch blocks have finished regardless of whether registration succeeds.
+            setLoading(false);
         }
     }
 
@@ -313,7 +321,7 @@ export default function RegisterPage(): React.JSX.Element {
                                 }
                             </div>
 
-                            <button type="submit" className='mt-5'>Register</button>
+                            <button type="submit" className='mt-5' disabled={loading}>{ loading ? 'Submitting' : 'Submit'}</button>
                         </form>
                     </div>
                 </div>
