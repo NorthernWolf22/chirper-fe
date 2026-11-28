@@ -4,6 +4,7 @@ import { apiRequest, getCsrfCookie } from '@/lib/api';
 import { useState } from 'react';
 import { registerFormSchema, type RegisterFormData } from '@/lib/validation';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
 
 /*
 DEFINING THE TYPE OF THE REGISTER FORM'S DATA STATE
@@ -100,6 +101,7 @@ type LaravelValidationResponse = {
 
 export default function RegisterPage(): React.JSX.Element {
     const router = useRouter();
+    const { refreshUser } = useAuth(); //This gives the registration page access to the refreshUser function provided by your AuthProvider.
     const [formData, setFormData] = useState<RegisterFormData>({
         name: '',
         email: '',
@@ -200,6 +202,10 @@ export default function RegisterPage(): React.JSX.Element {
             }
 
             //REGISTRATION SUCCESS - redirect to home
+            //The registration process authenticates the user on the Laravel backend and establishes their Sanctum session.
+            //refreshUser - calling this sends a request to the /api/user endpoint, retrieves the newly registered user's details, updates react's authentication context from null to the authenticated User model.
+            //await is used to update the state before redirecting
+            await refreshUser();
             router.push('/');
 
         } catch (error) { 
