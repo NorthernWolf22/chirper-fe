@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { League_Gothic } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
 
 // It fetches Inter from Google Fonts.
 // It generates optimised font files (woff2).
@@ -35,9 +36,11 @@ export default function RootLayout({
     // apply the generated class to the html element e.g. class="__variable_abc123" making this class and therefore the inter font variable it contains globally accessible
     <html lang="en" className={`${inter.variable} ${league_gothic.variable} scroll-smooth`}>
       <body>
-        <main>
-          {children}
-        </main>
+        <AuthProvider>
+          <main>
+            {children}
+          </main>
+        </AuthProvider>
       </body>
     </html>
   );
