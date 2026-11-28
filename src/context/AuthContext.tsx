@@ -26,6 +26,7 @@ type AuthContextType = {
     //refresh user -will request the authenticated user from laravels api/user endpoint,
     //update the user state with the response from the api
     //allow other components like registration or login pages to request an authentication state update. 
+    logout: () => Promise<void>;
 };
 
 //CONTEXT
@@ -45,6 +46,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
 
+    //useCallback keeps the function reference stable between renders 
     const refreshUser = useCallback(async (): Promise<void> => {
         try {
             const response = await apiRequest('/user');
@@ -65,11 +67,34 @@ export function AuthProvider({ children }: AuthProviderProps) {
         }
     }, []);
 
+    //useCallback keeps the function reference stable between renders
+    const logout = useCallback(async (): Promise<void> => {
+        try {
+            //sends a POST http request to Laravel (this includes the CSRF token) 
+            const response = await apiRequest('/logout', {
+                method: 'POST'
+            });
+
+            //if the response from laravel is unsuccessful throw an error
+            if(!response.ok) {
+                throw new Error('Unable to log out.');
+            }
+            
+            //if response from laravel is ok reset the user to null indicating there is no currently authenticaed user.
+            setUser(null);
+        } catch(error) {
+            //catches network errors like BE laravel not running
+            console.log('Logout failed.', error);
+            throw error;
+        }
+    }, []);
+
     //runs after component mounts
     useEffect(() => {      
         refreshUser();
     }, [refreshUser]);
 
+    //temporary check to see if once registered the currently authenticated model is stored in the context's user state
     useEffect(() => {
         console.log('user: ', user);
     }, [user]);
@@ -79,7 +104,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
         <AuthContext.Provider value={{
             user,
             loading,
-            refreshUser
+            refreshUser,
+            logout
         }}>
             {children}
         </AuthContext.Provider>
