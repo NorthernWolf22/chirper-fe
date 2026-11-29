@@ -10,6 +10,11 @@ import { apiRequest, getCsrfCookie } from '@/lib/api';
 //frontend form field errors
 type LoginFormErrors = Partial<Record<keyof LoginFormData, string>>;
 
+type LaravelValidationResponse = {
+    message: string;
+    errors: Partial<Record<keyof LoginFormData, string[]>>;
+};
+
 export default function LoginPage() {
     const router = useRouter();
     const { refreshUser } = useAuth();
@@ -80,7 +85,57 @@ export default function LoginPage() {
                 body: JSON.stringify(validationResult.data) //converts js to json
             });
 
-        } catch(error) {
+            //FIELD-SPECIFIC ERRORS: runs if the FE receives a response from the http request but status code indicates it was unsuccessful
+            //422 = laravel uses this for any BE validation failures
+            if (response.status === 422) {
+                //defines the shape of the BE errors
+                const errorData: LaravelValidationResponse = await response.json();//parses json response in to js
+
+                //defines the shape of the FE errors
+                const fieldErrors: LoginFormErrors = {};
+
+                //iterate over each property of the laravel BE errorData object. 
+                //Object.entries converts an object's enumerable properties into an array of key/value pairs so:
+                //this: { email: ['The email has already been taken.']} 
+                //becomes: { ['email', ['The email has already been taken.']] }
+
+                //[field, messages] is called array destructuring
+                //.forEach(([field, messages]) => iterates over those key/value pairs e.g. field/email  messages/'The email has already been taken.'
+                //if the value (messages) exists or it contains atleast one message
+                //fieldErrors[field as keyof RegisterFormData] = messages[0] is where it converts an array of strings in to a string.
+                //e.g. fieldErrors.email = 'The email has already been taken.';
+                Object.entries(errorData.errors).forEach(([field, messages]) => {
+                    if (messages && messages.length > 0) {
+                        fieldErrors[field as keyof LoginFormData] = messages[0];
+                    }
+                });
+
+                setErrors(fieldErrors);
+                return;
+            }
+
+            //401 = laravel uses this for unsuccessful BE login attempts e.g. email & pw combination wrong
+            if(response.status === 401) {
+                const errorData: { message: string } = await response.json(); //parses json response in to js
+
+                setFormError(errorData.message);
+                return;
+            }
+
+            //GENERAL ERRORS: runs if the browser successfully received a HTTP response but its status code indicated an unsuccessful request.
+            //e.g. 400 bad request, 403 forbidden, 404 not found, 500 internal server error  (except 422 and 401)
+            if (!response.ok) {
+                setFormError('Unable to login. Please try again.');
+                return;
+            }
+
+            //LOGIN SUCCESS - redirect to home
+            //refreshUser - calling this sends a request to the /api/user endpoint, retrieves the newly registered user's details, updates react's authentication context from null to the authenticated User model.
+            //await is used to update the state before redirecting
+            await refreshUser();
+            router.push('/');
+
+        } catch (error) {
             //NETWORK ERRORS: handles errors that cause execution inside the try block to throw an exception
             //main reason this runs is if the FE does not receive a response at all e.g BE not running
             //it also runs when a network connection fails, json parsing fails
@@ -100,7 +155,7 @@ export default function LoginPage() {
                     <div className='col-span-4 sm:col-span-7'>
                         <h1 className='h1'>Log in</h1>
 
-                        <form onSubmit={(e) => handleSubmit} noValidate>
+                        <form onSubmit={handleSubmit} noValidate>
                             <div>
                                 <label htmlFor="email">Email</label>
                                 <input
