@@ -162,7 +162,7 @@ export default function RegisterPage(): React.JSX.Element {
                 headers: {
                     'Content-Type': 'application/json', //tells Laravel BE the body of the request is json
                 },
-                body: JSON.stringify(formData),//converts js to json
+                body: JSON.stringify(validationResult.data),//converts js to json
             });
 
             //FIELD-SPECIFIC ERRORS: runs if the FE receives a response from the http request but status code indicates it was unsuccessful

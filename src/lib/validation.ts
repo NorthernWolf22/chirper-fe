@@ -32,3 +32,22 @@ export const registerFormSchema = z.object({
 );
 
 export type RegisterFormData = z.infer<typeof registerFormSchema>;
+
+
+
+
+
+
+export const loginFormSchema = z.object({
+    email: z
+        .string()
+        .min(1, 'Email is required')
+        .email('Please enter a valid email address')
+        .max(255, 'Email is too long'),
+
+    password: z
+        .string()
+        .min(1, 'Password is required.')
+})
+
+export type LoginFormData = z.infer<typeof loginFormSchema>;
