@@ -162,7 +162,7 @@ export default function RegisterPage(): React.JSX.Element {
                 headers: {
                     'Content-Type': 'application/json', //tells Laravel BE the body of the request is json
                 },
-                body: JSON.stringify(formData),//converts js to json
+                body: JSON.stringify(validationResult.data),//converts js to json
             });
 
             //FIELD-SPECIFIC ERRORS: runs if the FE receives a response from the http request but status code indicates it was unsuccessful
@@ -195,7 +195,7 @@ export default function RegisterPage(): React.JSX.Element {
             }
 
             //GENERAL ERRORS: runs if the browser successfully received a HTTP response but its status code indicated an unsuccessful request.
-            //e.g. 400 bad request, 401 unauthorised, 403 forbidden, 404 not found, 422 unprocessable content, 500 internal server error  (except 422)
+            //e.g. 400 bad request, 401 unauthorised, 403 forbidden, 404 not found, 500 internal server error  (except 422)
             if (!response.ok) {
                 setFormError('Unable to register. Please try again');
                 return;
