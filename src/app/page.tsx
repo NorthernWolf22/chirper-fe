@@ -7,24 +7,24 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function Home(): React.JSX.Element {
   const { user, loading, logout } = useAuth();
-  const [message, setMessage] = useState<string>('');
+  // const [message, setMessage] = useState<string>('');
 
   //temp test - can the apiResquest retrieve and store the laravel cookie
-  async function handleTest(): Promise<void> {
-    try {
-      await getCsrfCookie();
+  // async function handleTest(): Promise<void> {
+  //   try {
+  //     await getCsrfCookie();
 
-      const xsrfToken = getXsrfToken();
+  //     const xsrfToken = getXsrfToken();
 
-      setMessage(
-        xsrfToken
-          ? 'CSRF cookie retrieved successfully.'
-          : 'CSRF cookie was not found.'
-      );
-    } catch {
-      setMessage('Unable to retrieve CSRF cookie.');
-    }
-  }
+  //     setMessage(
+  //       xsrfToken
+  //         ? 'CSRF cookie retrieved successfully.'
+  //         : 'CSRF cookie was not found.'
+  //     );
+  //   } catch {
+  //     setMessage('Unable to retrieve CSRF cookie.');
+  //   }
+  // }
 
 
   if(loading) {
@@ -55,28 +55,25 @@ export default function Home(): React.JSX.Element {
       <div className="cont">
         <div className="grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10">
           <div className="col-span-4 sm:col-span-7">
-            <h1 className="h1 mb-5">Chirper API Test</h1>
+            <h1 className="h1 mb-5">Homepage</h1>
 
-            <button className="btn mr-5" onClick={handleTest}>
+            {/* <button className="btn mr-5" onClick={handleTest}>
               Test CSRF Cookie
-            </button>
+            </button> */}
             {
               user ? (
                 <>
                   <p className="body">Welcome {user.name}</p>
-                  <button className="brn mr-5" onClick={logout}>
-                    Test the logout
-                  </button>
                 </>
               ) : (
                 <p className="body">You're not logged in.</p>
               )
             }
 
-            {
+            {/* {
               message &&
               <p className="body">{message}</p>
-            }
+            } */}
           </div>
         </div>
       </div>
