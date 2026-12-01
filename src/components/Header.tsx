@@ -52,6 +52,7 @@ export function Header() {
                                             <Link href="/chirps/create" className="a--btn inline-block mr-5 float-right">
                                                 Create Chirp
                                             </Link>
+                                            <div className="inline-block float-right mr-5">Welcome {user.name}</div>
                                         </>
                                     }
                                 </nav>
