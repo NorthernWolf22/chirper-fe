@@ -51,3 +51,20 @@ export const loginFormSchema = z.object({
 })
 
 export type LoginFormData = z.infer<typeof loginFormSchema>;
+
+
+
+
+
+
+
+
+
+export const chirpFormSchema = z.object({
+    message: z
+        .string()
+        .min(1, 'Message is required')
+        .max(255, 'Message is too long'),
+})
+
+export type ChirpFormData = z.infer<typeof chirpFormSchema>;
