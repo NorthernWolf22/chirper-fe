@@ -14,3 +14,7 @@ export type Chirp = {
 export type ChirpsResponse = {
     data: Chirp[];
 };
+
+export type ChirpResponse = {
+    data: Chirp;
+};
