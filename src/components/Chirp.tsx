@@ -1,6 +1,7 @@
 import type { Chirp } from "@/types/chirp";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrow } from '@fortawesome/free-solid-svg-icons';
+import Link from "next/link";
 
 type ChirpCompProps = {
     chirp: Chirp;
@@ -12,7 +13,7 @@ export default function ChirpComp({ chirp }: ChirpCompProps): React.JSX.Element 
             <div className="relative isolate">
                 <header className="">
                     <p>
-                        <a href="#" className="text-greyscale-700 no-underline">
+                        <Link href={`/chirps/${chirp.id}`} className="text-greyscale-700 no-underline">
                             <FontAwesomeIcon icon={faCrow} className="text-green-500 inline-block mr-3" width={30} height={30} />
                             <span className="absolute inset-0 z-10"></span>
                             <span className="text-sm text-greyscale-700 mr-2.5">Post by {chirp.user.name}</span>
@@ -23,7 +24,7 @@ export default function ChirpComp({ chirp }: ChirpCompProps): React.JSX.Element 
                                     dateStyle: 'medium'
                                 }).format(new Date(chirp.created_at))}
                             </time>
-                        </a>
+                        </Link>
                     </p>
 
                 </header>
