@@ -1,6 +1,6 @@
 //Shape of the User record in database
 export type User = {
-    id: string;
+    id: number;
     name: string;
     email: string;
     created_at: string;
