@@ -2,7 +2,7 @@ import type { Chirp } from "@/types/chirp";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrow } from '@fortawesome/free-solid-svg-icons';
 import Link from "next/link";
-import ChirpActions from "@/app/chirps/ChirpActions";
+import ChirpActions from "@/components/ChirpActions";
 
 type ChirpCompProps = {
     chirp: Chirp;
