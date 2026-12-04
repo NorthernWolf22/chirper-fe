@@ -3,9 +3,10 @@ import { API_URL } from "./api"; //provides laravel BE url
 
 //RETRIEVE MANY CHIRPS
 //returns a promise resolving to an array of chirps
-export async function getChirps(): Promise<Chirp[]> {
+//accepts a page number as an argument, if no page number is supplied the default of 1 is used
+export async function getChirps(page: number = 1): Promise<ChirpsResponse> {
     //a http request made with the native fetch api instead of using the existing helper apiRequest function because this does not require sanctum csrf cookies.
-    const response = await fetch(`${API_URL}/api/chirps`, {
+    const response = await fetch(`${API_URL}/api/chirps?page=${page}`, {
         cache: 'no-store'//cache: no store - tells Next.js not to reuse a cached response, so the feed requests fresh data each time.
     })
 
@@ -17,7 +18,7 @@ export async function getChirps(): Promise<Chirp[]> {
     //takes the http request response and parses it from json in to js
     const chirpsResponse: ChirpsResponse = await response.json();
     
-    return chirpsResponse.data; //the BE wraps the chirps in a data property
+    return chirpsResponse; //returns the entire chirps response including data, links and meta
 }
 
 
