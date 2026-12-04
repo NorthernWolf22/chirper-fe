@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { getChirp } from '@/lib/chirps';
 import type { Chirp } from '@/types/chirp';
 import EditChirpForm from '@/components/EditChirpForm';
+import type { User } from '@/types/user';
+import { getAuthenticatedUser } from '@/lib/server-api';
 
 type EditChirpPageProps = {
     params: Promise<{
@@ -16,10 +18,19 @@ export default async function EditChirpPage({
 }: EditChirpPageProps): Promise<JSX.Element> {
     const { chirpId } = await params;
 
+    //attempt to retrieve the requested chirp 
     const chirp: Chirp | null = await getChirp(chirpId);
 
     //if user visits route to edit a specific chirp that does not exist render the scoped not-found.tsx 
     if (!chirp) {
+        notFound();
+    }
+
+    //attempts to retrieve the currently authenticated user  
+    const user: User | null = await getAuthenticatedUser();
+
+    //if there is no authenticated user or the currently authenticated user does not own the chirp render the scoped not-found.tsx page.  
+    if(!user || user.id !== chirp.user.id ) {
         notFound();
     }
 
