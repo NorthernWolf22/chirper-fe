@@ -15,7 +15,7 @@ type ChirpActionsProps = {
 export default function ChirpActions({
     chirp
 }: ChirpActionsProps) {
-    const { user } = useAuth();
+    const { user, refreshUser } = useAuth();
     const router = useRouter();
     const [isConfirming, setIsConfirming] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
@@ -25,11 +25,11 @@ export default function ChirpActions({
     const isOwner: boolean = user !== null && user.id === chirp.user.id;
 
     //if the current user is not authorised to edit or delete the chirp return an empty fragment
-    if(!isOwner) {
-        return <></>;
-    }
 
     async function handleDelete(): Promise<void> {
+        setLoading(true);
+        setError(null);
+
         try {
             await getCsrfCookie();
 
@@ -37,11 +37,20 @@ export default function ChirpActions({
                 method: 'DELETE'
             })
 
+            //if the request received a response but the res indicated the request  was refused by laravel specifically for status 401 which indicates that the laravel session for the current authenticated user has timed out
+            if(response.status === 401) {
+                //updates the user context to remove the authenticated user who has been timed out. 
+                await refreshUser();
+
+                //informs the user that their session has expired.
+                setError('Your session has expired, please log in again.');
+                return;
+            }
+
             if(!response.ok) {
                 throw new Error('Could not delete the chirp.');
             }
 
-            setLoading(true);
             router.push('/');
         } catch(error) {
             console.log('Failed to delete chirp: ', error);
@@ -53,22 +62,39 @@ export default function ChirpActions({
 
     return(
         <div className='mt-3'>
-            <Link href={`/chirps/${chirp.id}/edit`} className='a--btn'>
-                Edit
-            </Link>
-            <button type='button' className='btn ml-5' onClick={() => setIsConfirming(true)}>
-                Delete
-            </button>
+            {
+                isOwner && (
+                    <>
+                        <Link href={`/chirps/${chirp.id}/edit`} className='a--btn'>
+                            Edit
+                        </Link>
+                        <button type='button' className='btn ml-5' onClick={() => setIsConfirming(true)}>
+                            Delete
+                        </button>
+                    </>
+                )
+            }
 
             { isConfirming &&
                 <div>
-                    <p className='body'>Are you sure you want to delete this chirp?</p>
+                    { 
+                        isOwner &&
+                        <p className='body mt-3 mb-1.5'>Are you sure you want to delete this chirp?</p>                    
+                    }
 
-                    <button type='button' className='btn' onClick={() => setIsConfirming(false)} disabled={loading}>Cancel</button>
-                    <button type='button' className='btn' onClick={handleDelete} disabled={loading}>{ loading ? 'Deleting...' : 'Confirm delete'}</button>
                     {
                         error && (
                             <p className='body' role='alert'>{error}</p>
+                        )
+                    }
+                    
+                    <button type='button' className='btn' onClick={() => setIsConfirming(false)} disabled={loading}>Cancel</button>
+
+                    {
+                        isOwner && (
+                            <>
+                                <button type='button' className='btn ml-5' onClick={handleDelete} disabled={loading}>{ loading ? 'Deleting...' : 'Confirm delete'}</button>
+                            </>
                         )
                     }
                 </div>

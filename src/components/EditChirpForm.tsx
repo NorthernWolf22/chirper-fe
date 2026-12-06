@@ -5,6 +5,7 @@ import { chirpFormSchema, type ChirpFormData } from "@/lib/validation";
 import type { Chirp } from "@/types/chirp";
 import { apiRequest, getCsrfCookie } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 type EditChirpFormProps = {
     chirp: Chirp;
@@ -13,6 +14,7 @@ type EditChirpFormProps = {
 export default function EditChirpForm({
     chirp
 }: EditChirpFormProps): JSX.Element {
+    const { refreshUser } = useAuth();
     const router = useRouter();
     const [formData, setFormData] = useState<ChirpFormData>({
         message: chirp.message //Displays the existing chirp value so users can see the chirp text they are editing 
@@ -57,6 +59,16 @@ export default function EditChirpForm({
                 },
                 body: JSON.stringify(validationResult.data) //converts js to json
             });
+
+            //if the request received a response but the res indicated the request  was refused by laravel specifically for status 401 which indicates that the laravel session for the current authenticated user has timed out
+            if(response.status === 401) {
+                //updates the user context to remove the authenticated user who has been timed out. 
+                await refreshUser();
+                
+                //informs the user that their session has expired.
+                setError('Your session has expired. Please log in again.');
+                return;
+            }
 
             //if a response is received but the update failed on the BE throw an error.
             if (!response.ok) {

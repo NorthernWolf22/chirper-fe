@@ -4,9 +4,11 @@ import { apiRequest, getCsrfCookie } from "@/lib/api";
 import { chirpFormSchema, type ChirpFormData } from "@/lib/validation";
 import { useState } from "react";
 import { useRouter } from 'next/navigation';
+import { useAuth } from "@/context/AuthContext";
 
 
 export default function CreateChirpPage() {
+    const { refreshUser } = useAuth();
     const router = useRouter();
     const [formData, setFormData] = useState<ChirpFormData>({
         message: ""
@@ -56,10 +58,22 @@ export default function CreateChirpPage() {
                 body: JSON.stringify(validationResult.data) //converts js to json
             });
 
+            //if the request received a response but the res indicated the request  was refused by laravel specifically for status 401 which indicates that the laravel session for the current authenticated user has timed out
+            if(response.status === 401) {
+                //updates the user context to remove the authenticated user who has been timed out. 
+                await refreshUser();
+
+                //informs the user that their session has expired.
+                setError('Your session has expired. Please log in again.');
+                return;
+            }
+
+            //if the request received a response but the res indicated the request was refused by laravel 
             if(!response.ok) {
                 throw new Error('Unable to create chirp.');
             }
 
+            //redirect to homepage upon successfull response
             router.push('/');
         } catch (error) {
             //NETWORK ERRORS: handles errors that cause execution inside the try block to throw an exception
