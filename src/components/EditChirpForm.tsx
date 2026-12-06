@@ -70,12 +70,19 @@ export default function EditChirpForm({
                 return;
             }
 
+            //if the request received a response but the res indicated that the request was refused by laravel specifically for status 403 (forbidden) which nidicated that the user is authenticated but that they are not authorised to edit this chirp (it is not their chirp).
+            if(response.status === 403) {
+                //informs the user that they cannot edit someone elses chirp.
+                setError('You are not authorised to edit this chirp.');
+                return;
+            }
+
             //if a response is received but the update failed on the BE throw an error.
             if (!response.ok) {
                 throw new Error('Unable to update the chirp.');
             }
 
-            router.push(`/chirps/${chirp.id}`); //if update is successfull return the user to the original message
+            router.push(`/chirps/${chirp.id}`); //if update is successful return the user to the original message
         } catch (error) {
             //if a network error occurs e.g. BE not running 
             console.log('Failed to update the chirp: ', error); //the real general error received from laravel is logged for the dev

@@ -47,6 +47,13 @@ export default function ChirpActions({
                 return;
             }
 
+            //if the request received a response but the res indicated that the request was refused by laravel specifically for status 403 (forbidden) which nidicated that the user is authenticated but that they are not authorised to edit this chirp (it is not their chirp).
+            if(response.status === 403) {
+                //informs the user that they cannot edit someone elses chirp.
+                setError('You are not authorised to edit this chirp.');
+                return;
+            }
+
             if(!response.ok) {
                 throw new Error('Could not delete the chirp.');
             }
