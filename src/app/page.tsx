@@ -4,6 +4,8 @@ import type { Chirp, ChirpsResponse } from "@/types/chirp";
 import ChirpComp from "@/components/Chirp";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faAngleLeft, faAngleRight, faAnglesLeft, faAnglesRight } from '@fortawesome/free-solid-svg-icons';
 
 //searchParams - this is a Next.js App Router page prop. It allows access to URL query parameters.
 type HomeProps = {
@@ -52,16 +54,6 @@ export default async function Home({
           <div className="col-span-4 sm:col-span-7">
             <div>
               <h1 className="h1 mb-5">Chirps</h1>
-              <p className="border border-amber-600 p-5 mb-5">
-                <Link href="#" className="">
-                  TEST DEFAULT ANCHOR LINK
-                </Link>
-                <br/>
-                <br/>
-                <Link href="#" className="a--circle-btn">
-                  <span>1</span>
-                </Link>
-              </p>
               <p className="mb-5">
                 Showing {chirpsResponse.meta.from ?? 0} - {chirpsResponse.meta.to ?? 0}
                 {' '} of {chirpsResponse.meta.total} Chirps
@@ -86,66 +78,72 @@ export default async function Home({
                 //current_page determines which page is currently being displayed
                 chirpsResponse.meta.last_page > 1 && (
                   <nav aria-label="Chirp pagination">
-                    {chirpsResponse.links.first && chirpsResponse.meta.current_page > 1 && (
-                      <Link 
-                        href="/?page=1" 
-                        aria-label="Go to first page"
-                        className="mr-5"
-                      >
-                        First
-                      </Link>
-                    )}
-
-                    {chirpsResponse.links.prev && (
-                      <Link 
-                        href={`/?page=${chirpsResponse.meta.current_page - 1}`} 
-                        aria-label="Go to previous page"
-                        className="mr-5"
-                      >
-                        Prev
-                      </Link>
-                    )}
-
-                    <ul aria-label="Pagination pages">
-                      {pageNumbers.map((pageNumber: number): JSX.Element => (
-                        <li key={pageNumber}>
-                          <Link
-                            href={`/?page=${pageNumber}`}
-                            aria-current={
-                              pageNumber === chirpsResponse.meta.current_page
-                                ? 'page'
-                                : undefined
-                            }
-                            aria-label={`Go to page ${pageNumber}`}
-                          >
-                            {pageNumber}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <p className="body">
+                    <p className="body w-full mb-3">
                       Page {chirpsResponse.meta.current_page} of {chirpsResponse.meta.last_page}
                     </p>
 
-                    {chirpsResponse.links.next && (
-                      <Link 
-                        href={`/?page=${chirpsResponse.meta.current_page + 1}`}
-                        aria-label="Go to next page"
-                      >
-                        Next
-                      </Link>
-                    )}
+                    <div className="flex flex-wrap justify-content items-center w-fit m-auto">
+                      {chirpsResponse.links.first && chirpsResponse.meta.current_page > 1 && (
+                        <Link
+                          href="/?page=1"
+                          aria-label="Go to first page"
+                          className="a--circle-btn mr-5"
+                        >
+                          <FontAwesomeIcon icon={faAnglesLeft} className="inline-block" width={20} height={20} />
+                        </Link>
+                      )}
 
-                    {chirpsResponse.links.last && chirpsResponse.meta.current_page < chirpsResponse.meta.last_page && (
-                      <Link 
-                        href={`/?page=${chirpsResponse.meta.last_page}`} 
-                        aria-label="Go to last page"
-                        className="ml-5"
-                      >
-                        Last
-                      </Link>
-                    )}
+                      {chirpsResponse.links.prev && (
+                        <Link
+                          href={`/?page=${chirpsResponse.meta.current_page - 1}`}
+                          aria-label="Go to previous page"
+                          className="a--circle-btn"
+                        >
+                          <FontAwesomeIcon icon={faAngleLeft} className="inline-block" width={20} height={20} />
+                        </Link>
+                      )}
+
+                      <ul aria-label="Pagination pages" className="flex justify-center items-center mx-5">
+                        {pageNumbers.map((pageNumber: number): JSX.Element => (
+                          <li key={pageNumber}>
+                            <Link
+                              href={`/?page=${pageNumber}`}
+                              aria-current={
+                                pageNumber === chirpsResponse.meta.current_page
+                                  ? 'page'
+                                  : undefined
+                              }
+                              aria-label={`Go to page ${pageNumber}`}
+                              className="a--circle-btn mr-3"
+                            >
+                              <span>{pageNumber}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+
+
+
+                      {chirpsResponse.links.next && (
+                        <Link
+                          href={`/?page=${chirpsResponse.meta.current_page + 1}`}
+                          aria-label="Go to next page"
+                          className="a--circle-btn"
+                        >
+                          <FontAwesomeIcon icon={faAngleRight} className="inline-block" width={20} height={20} />
+                        </Link>
+                      )}
+
+                      {chirpsResponse.links.last && chirpsResponse.meta.current_page < chirpsResponse.meta.last_page && (
+                        <Link
+                          href={`/?page=${chirpsResponse.meta.last_page}`}
+                          aria-label="Go to last page"
+                          className="a--circle-btn ml-5"
+                        >
+                          <FontAwesomeIcon icon={faAnglesRight} className="inline-block" width={20} height={20} />
+                        </Link>
+                      )}
+                    </div>
                   </nav>
                 )
               }
