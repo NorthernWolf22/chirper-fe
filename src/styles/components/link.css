@@ -1,6 +1,7 @@
 /* base is intended for styling HTML elements */
 
 @layer base {
+
     /* Purpose: Use for an ordinary link */
     a {
         @apply inline underline text-base text-black transition-all duration-200 w-fit;
@@ -8,13 +9,28 @@
         /* @apply focus-visible:outline-none focus-visible:shadow-[0_0_0_0.2rem_white,0_0_0_0.4rem_black]; */
         @apply focus-visible:outline-none focus-visible:no-underline focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }
-}   
+}
 
 /* components is intended for styling re-usable classes to prevent repetition */
 @layer components {
+
     /* Purpose: Use if you need a link but would like it to look like a button */
     .a--btn {
         @apply inline-block no-underline ml-0 border-brand-900 bg-brand-900 py-2.5 px-12 text-white transition-colors duration-200;
         @apply hover:bg-brand-500;
+    }
+
+    .a--circle-btn {
+        @apply no-underline relative ml-0 flex justify-center items-center border-transparent bg-transparent py-5 px-5 rounded-full text-black transition-colors duration-200;
+        @apply focus-visible:bg-brand-900 focus-visible:text-white;   
+        @apply hover:bg-brand-500 hover:text-white;
+    }
+
+    .a--circle-btn>span {
+        @apply absolute;
+    }
+
+    .a--circle-btn>svg {
+        @apply absolute;
     }
 }
