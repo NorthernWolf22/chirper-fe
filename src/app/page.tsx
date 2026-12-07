@@ -3,6 +3,7 @@ import { getChirps } from "@/lib/chirps";
 import type { Chirp, ChirpsResponse } from "@/types/chirp";
 import ChirpComp from "@/components/Chirp";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 //searchParams - this is a Next.js App Router page prop. It allows access to URL query parameters.
 type HomeProps = {
@@ -13,22 +14,33 @@ type HomeProps = {
 
 export default async function Home({
   searchParams
-}: HomeProps ): Promise<JSX.Element> {
+}: HomeProps): Promise<JSX.Element> {
   //pageParam - reads the page query parameter. For example, /?page=2 gives us the string "2"
   const { page: pageParam } = await searchParams;
 
   //The pageParam is a string by default, it must be converted to a number 
   const requestedPage: number = Number(pageParam);
-  
+
   //check that the requestedPage is a number and that it's a positive integer. 
   //Invalid values e.g. -1 default to page 1.
   const pageNumber: number =
-  Number.isInteger(requestedPage) && requestedPage > 0
+    Number.isInteger(requestedPage) && requestedPage > 0
       ? requestedPage
       : 1;
 
   //pass the page number as an argument for the getChirps funtion. 
   const chirpsResponse: ChirpsResponse = await getChirps(pageNumber);
+
+  //if a user attempts to select a page which does not exist (eg /?page=33 if there are onlt 5 pages) then redirect to the last available page.
+  if (pageNumber > chirpsResponse.meta.last_page && chirpsResponse.meta.last_page > 0) {
+    redirect(`/?page=${chirpsResponse.meta.last_page}`);
+  }
+
+  //Creates an array containing each available page number. eg. if first you have 5 pages worth of chirps it is [1, 2, 3, 4, 5]
+  const pageNumbers: number[] = Array.from(
+    { length: chirpsResponse.meta.last_page },
+    (_: unknown, index: number): number => index + 1
+  );
 
   //extract the chirps array from the data wrapper that laravel wraps it in 
   const chirps: Chirp[] = chirpsResponse.data;
@@ -40,6 +52,16 @@ export default async function Home({
           <div className="col-span-4 sm:col-span-7">
             <div>
               <h1 className="h1 mb-5">Chirps</h1>
+              <p className="border border-amber-600 p-5 mb-5">
+                <Link href="#" className="">
+                  TEST DEFAULT ANCHOR LINK
+                </Link>
+                <br/>
+                <br/>
+                <Link href="#" className="a--circle-btn">
+                  <span>1</span>
+                </Link>
+              </p>
               <p className="mb-5">
                 Showing {chirpsResponse.meta.from ?? 0} - {chirpsResponse.meta.to ?? 0}
                 {' '} of {chirpsResponse.meta.total} Chirps
@@ -49,10 +71,10 @@ export default async function Home({
                   <p>No chirps have been posted yet.</p>
                 ) : (
                   <>
-                    { 
+                    {
                       chirps.map((chirp: Chirp): JSX.Element => (
                         <ChirpComp chirp={chirp} key={chirp.id} />
-                      )) 
+                      ))
                     }
                   </>
                 )
@@ -64,19 +86,64 @@ export default async function Home({
                 //current_page determines which page is currently being displayed
                 chirpsResponse.meta.last_page > 1 && (
                   <nav aria-label="Chirp pagination">
+                    {chirpsResponse.links.first && chirpsResponse.meta.current_page > 1 && (
+                      <Link 
+                        href="/?page=1" 
+                        aria-label="Go to first page"
+                        className="mr-5"
+                      >
+                        First
+                      </Link>
+                    )}
+
                     {chirpsResponse.links.prev && (
-                      <Link href={`/?page=${chirpsResponse.meta.current_page - 1}`}>
+                      <Link 
+                        href={`/?page=${chirpsResponse.meta.current_page - 1}`} 
+                        aria-label="Go to previous page"
+                        className="mr-5"
+                      >
                         Prev
                       </Link>
                     )}
+
+                    <ul aria-label="Pagination pages">
+                      {pageNumbers.map((pageNumber: number): JSX.Element => (
+                        <li key={pageNumber}>
+                          <Link
+                            href={`/?page=${pageNumber}`}
+                            aria-current={
+                              pageNumber === chirpsResponse.meta.current_page
+                                ? 'page'
+                                : undefined
+                            }
+                            aria-label={`Go to page ${pageNumber}`}
+                          >
+                            {pageNumber}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
 
                     <p className="body">
                       Page {chirpsResponse.meta.current_page} of {chirpsResponse.meta.last_page}
                     </p>
 
                     {chirpsResponse.links.next && (
-                      <Link href={`/?page=${chirpsResponse.meta.current_page + 1}`}>
+                      <Link 
+                        href={`/?page=${chirpsResponse.meta.current_page + 1}`}
+                        aria-label="Go to next page"
+                      >
                         Next
+                      </Link>
+                    )}
+
+                    {chirpsResponse.links.last && chirpsResponse.meta.current_page < chirpsResponse.meta.last_page && (
+                      <Link 
+                        href={`/?page=${chirpsResponse.meta.last_page}`} 
+                        aria-label="Go to last page"
+                        className="ml-5"
+                      >
+                        Last
                       </Link>
                     )}
                   </nav>
@@ -89,3 +156,7 @@ export default async function Home({
     </section>
   );
 }
+
+//aria-current="page" identifies the currently selected page to assistive technologies.
+//aria-label provides a clear description of each link's purpose.
+//
