@@ -10,21 +10,17 @@
   --font-league-gothic: var(--font-league-gothic);
 }
 
-/* After defining --color-brand-900 tailwind creates: text-brand-900, bg-brand-900, border-brand-900, fill-brand-900 and stroke-brand-900 */
+/* After defining --color-brand-800 tailwind creates: text-brand-800, bg-brand-800, border-brand-800, fill-brand-800 and stroke-brand-800 */
 
 /* COLOURS */
 @theme {
-  /* additional neutrals */
-  --color-greyscale-700: #888888;
-  --color-greyscale-500: #CCCCCC;
-  /* neutral-200: #E5E5E5; */
-
   /* brand */
-  --color-brand-900: #1C3F3A;
-  --color-brand-500: #3A8275;
-  --color-brand-300: #14B8A6;
-  --color-brand-200: #E0E9E9;
-  --color-brand-100: #E2E2D2;
+  --color-brand-800: #0F5729;
+  --color-brand-700: #16833E;
+  --color-brand-500: #25DA67;   
+  --color-brand-300: #7CE9A4;
+  --color-brand-200: #A8F0C2;
+  --color-brand-100: #D3F8E1;  
 }
 
 /* BREAKPOINTS */

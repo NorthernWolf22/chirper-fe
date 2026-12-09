@@ -16,13 +16,14 @@
 
     /* Purpose: Use if you need a link but would like it to look like a button */
     .a--btn {
-        @apply inline-block no-underline ml-0 border-brand-900 bg-brand-900 py-2.5 px-12 text-white transition-colors duration-200;
+        @apply inline-block no-underline ml-0 border-brand-700 bg-brand-700 py-2.5 px-12 text-white transition-colors duration-200;
         @apply hover:bg-brand-500;
     }
 
+    /* Purpose: pagination link styles */
     .a--circle-btn {
         @apply no-underline relative ml-0 flex justify-center items-center border-transparent bg-transparent py-5 px-5 rounded-full text-black transition-colors duration-200;
-        @apply focus-visible:bg-brand-900 focus-visible:text-white;   
+        @apply focus-visible:bg-brand-700 focus-visible:text-white;   
         @apply hover:bg-brand-500 hover:text-white;
     }
 
@@ -32,5 +33,11 @@
 
     .a--circle-btn>svg {
         @apply absolute;
+    }
+
+    /* Purpose: Use for navigation links */
+    .a--xlg {
+        @apply w-full block py-1.5 px-2.5 text-black text-xl font-medium tracking-wide no-underline;
+        @apply hover:text-brand-500;
     }
 }

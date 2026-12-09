@@ -8,13 +8,13 @@
     
     /* Purpose: Use for all form inputs */
     input {
-        @apply w-full rounded-lg border border-greyscale-500 px-4 py-2.5 placeholder:text-greyscale-700;
+        @apply w-full rounded-lg border border-gray-300 px-4 py-2.5 placeholder:text-gray-500;
         @apply hover:border-brand-500;
         @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }    
 
     textarea {
-        @apply w-full rounded-lg border border-greyscale-500 px-4 py-2.5 placeholder:text-greyscale-700;
+        @apply w-full rounded-lg border border-gray-300 px-4 py-2.5 placeholder:text-gray-500;
         @apply hover:border-brand-500;
         @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }    
