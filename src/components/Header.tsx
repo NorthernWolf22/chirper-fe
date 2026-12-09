@@ -195,7 +195,7 @@ export function Header(): JSX.Element {
                                                     ) : (
                                                         <ul className="flex">
                                                             <li className="mr-3">
-                                                                <button className="text-left bg-transparent w-full block py-1.5 px-2.5 text-black text-xl font-medium tracking-wide no-underline hover:text-green-500" onClick={handleLogoutClick}>
+                                                                <button className="a--xlg" onClick={handleLogoutClick}>
                                                                     Logout
                                                                 </button>
                                                                 {
@@ -206,7 +206,7 @@ export function Header(): JSX.Element {
                                                                 }
                                                             </li>
                                                             <li>
-                                                                <Link href="/chirps/create" className="w-full block py-1.5 px-2.5 text-black text-xl font-medium tracking-wide no-underline hover:text-green-500" onClick={handleNavLinkClick}>
+                                                                <Link href="/chirps/create" className="a--xlg" onClick={handleNavLinkClick}>
                                                                     Create Chirp
                                                                 </Link>
                                                             </li>
@@ -294,12 +294,12 @@ export function Header(): JSX.Element {
                                             !user ? (
                                                 <ul>
                                                     <li className="mb-3">
-                                                        <Link href="/login" className="w-full block py-1.5 px-2.5 text-black text-2xl font-medium tracking-wide no-underline hover:text-green-500" onClick={handleNavLinkClick}>
+                                                        <Link href="/login" className="a--xlg" onClick={handleNavLinkClick}>
                                                             Login
                                                         </Link>
                                                     </li>
                                                     <li>
-                                                        <Link href="/register" className="w-full block py-1.5 px-2.5 text-black text-2xl font-medium tracking-wide no-underline hover:text-green-500" onClick={handleNavLinkClick}>
+                                                        <Link href="/register" className="a--xlg" onClick={handleNavLinkClick}>
                                                             Register
                                                         </Link>
                                                     </li>
@@ -307,7 +307,7 @@ export function Header(): JSX.Element {
                                             ) : (
                                                 <ul>
                                                     <li className="mb-3">
-                                                        <button className="text-left w-full block py-1.5 px-2.5 text-black text-2xl bg-transparent font-medium tracking-wide no-underline hover:text-green-500" onClick={handleLogoutClick}>
+                                                        <button className="a--xlg" onClick={handleLogoutClick}>
                                                             Logout
                                                         </button>
                                                         {
@@ -318,7 +318,7 @@ export function Header(): JSX.Element {
                                                         }
                                                     </li>
                                                     <li>
-                                                        <Link href="/chirps/create" className="w-full block py-1.5 px-2.5 text-black text-2xl font-medium tracking-wide no-underline hover:text-green-500" onClick={handleNavLinkClick}>
+                                                        <Link href="/chirps/create" className="a--xlg" onClick={handleNavLinkClick}>
                                                             Create Chirp
                                                         </Link>
                                                     </li>
