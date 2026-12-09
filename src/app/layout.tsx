@@ -38,8 +38,8 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${league_gothic.variable} scroll-smooth`}>
       <body>
         <AuthProvider>
-          <main>
-            <Header />
+          <Header />
+          <main id="main-content">
             {children}
           </main>
         </AuthProvider>

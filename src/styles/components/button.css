@@ -3,7 +3,7 @@
 @layer base {
     /* Purpose: Use for a button which performs an action like opening a modal or form submission */
     button {
-        @apply outline-transparent no-underline py-2.5 px-12 bg-brand-900 text-white tracking-wider transition-colors duration-200;
+        @apply outline-transparent no-underline py-2.5 px-12 bg-brand-700 text-white tracking-wider transition-colors duration-200;
         @apply hover:bg-brand-500;
         @apply focus-visible:outline-none focus-visible:no-underline focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }

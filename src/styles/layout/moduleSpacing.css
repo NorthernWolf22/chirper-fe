@@ -1,6 +1,10 @@
 /* components is intended for styling re-usable classes to prevent repetition */
 
 @layer components {
+    .mod-space-xsm {
+        @apply py-4;
+    }
+    
     .mod-space-sm {
         @apply py-6;
     }

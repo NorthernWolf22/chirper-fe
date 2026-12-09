@@ -14,12 +14,12 @@ export default function ChirpComp({ chirp }: ChirpCompProps): React.JSX.Element 
             <div className="relative isolate">
                 <header className="">
                     <p>
-                        <Link href={`/chirps/${chirp.id}`} className="text-greyscale-700 no-underline">
+                        <Link href={`/chirps/${chirp.id}`} className="text-gray-500 no-underline">
                             <FontAwesomeIcon icon={faCrow} className="text-green-500 inline-block mr-3" width={30} height={30} />
                             <span className="inset-0"></span>
-                            <span className="text-sm text-greyscale-700 mr-2.5">Post by {chirp.user.name}</span>
+                            <span className="text-sm text-gray-500 mr-2.5">Post by {chirp.user.name}</span>
                             <span> | </span>
-                            <time className="text-sm text-greyscale-700 ml-2.5" dateTime={chirp.created_at}>
+                            <time className="text-sm text-gray-500 ml-2.5" dateTime={chirp.created_at}>
                                 {/* JS provides a built-in Intl.DateEtc api for formatting dates according to locale */}
                                 {new Intl.DateTimeFormat('en-GB', {
                                     dateStyle: 'medium'
