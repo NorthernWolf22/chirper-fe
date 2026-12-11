@@ -25,7 +25,7 @@ export default function Error({
                 <div className="">
                     <div className="">
                         <h1 className="h1">Something went wrong!</h1>
-                        <p className="body">Unable to load the chirps. Please try again.</p>
+                        <p>Unable to load the chirps. Please try again.</p>
 
                         <button type="button" className="btn mt-5" onClick={reset}>
                             Try again

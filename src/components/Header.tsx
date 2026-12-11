@@ -148,7 +148,7 @@ export function Header(): JSX.Element {
                         {
                             loading ? (
                                 <div className="col-span-4 sm:col-span-12" role="status">
-                                    <p className="body">loading...</p>
+                                    <p>loading...</p>
                                 </div>
                             ) : (
                                 <>
@@ -312,7 +312,7 @@ export function Header(): JSX.Element {
                                                         </button>
                                                         {
                                                             logoutError &&
-                                                            <p className="body px-2.5" role="alert">
+                                                            <p className="px-2.5" role="alert">
                                                                 {logoutError}
                                                             </p>
                                                         }

@@ -15,7 +15,7 @@ export default function Error({
                 <div className="grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10">
                     <div className="col-span-4 sm:col-span-7">
                         <h1 className="h1 mb-5">Something went wrong!</h1>
-                        <p className="body">Unable to load this Chirp. Please try again.</p>
+                        <p>Unable to load this Chirp. Please try again.</p>
 
                         <button type="button" onClick={reset} className="mt-5">
                             Try again

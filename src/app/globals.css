@@ -21,6 +21,12 @@
   --color-brand-300: #7CE9A4;
   --color-brand-200: #A8F0C2;
   --color-brand-100: #D3F8E1;  
+
+  /* danger */
+  --color-danger-600: #EC131E;
+  --color-danger-200: #F7A1A5;
+  --color-danger-100: #FBD0D2;
+  --color-danger-50: #FDE7E8;
 }
 
 /* BREAKPOINTS */

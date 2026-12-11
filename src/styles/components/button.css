@@ -7,4 +7,16 @@
         @apply hover:bg-brand-500;
         @apply focus-visible:outline-none focus-visible:no-underline focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }
+
+    button:disabled {
+        @apply bg-gray-100 text-gray-500 cursor-not-allowed;
+    }
+
+    button:disabled:hover {
+        @apply bg-gray-100;
+    }
+
+    button:disabled:focus-visible {
+        @apply ring-0 ring-offset-0;
+    }
 }

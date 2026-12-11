@@ -108,7 +108,7 @@ export default function EditChirpForm({
                     aria-describedby={error ? 'message-error' : undefined}
                 />
                 {error && (
-                    <p id="message-error" className='body' role="alert">{error}</p>
+                    <p id="message-error">{error}</p>
                 )}
             </div>
             <button className="btn mt-5" type="submit" disabled={loading}>

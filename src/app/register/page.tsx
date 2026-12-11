@@ -1,10 +1,12 @@
 'use client';
 
 import { apiRequest, getCsrfCookie } from '@/lib/api';
-import { useState } from 'react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { registerFormSchema, type RegisterFormData } from '@/lib/validation';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
 
 /*
 DEFINING THE TYPE OF THE REGISTER FORM'S DATA STATE
@@ -102,6 +104,11 @@ type LaravelValidationResponse = {
 export default function RegisterPage(): React.JSX.Element {
     const router = useRouter();
     const { refreshUser } = useAuth(); //This gives the registration page access to the refreshUser function provided by your AuthProvider.
+    const nameInputRef = useRef<HTMLInputElement>(null);
+    const emailInputRef = useRef<HTMLInputElement>(null);
+    const passwordInputRef = useRef<HTMLInputElement>(null);
+    const passwordConfirmInputRef = useRef<HTMLInputElement>(null);
+    const submitButtonRef = useRef<HTMLButtonElement>(null);
     const [formData, setFormData] = useState<RegisterFormData>({
         name: '',
         email: '',
@@ -112,18 +119,30 @@ export default function RegisterPage(): React.JSX.Element {
     const [formError, setFormError] = useState<string | null>(null); //stores a general error message from the laravel BE (e.g. like unexpected server errors 500, (excludes 422 validation errors))
     const [loading, setLoading] = useState(false);
 
-    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //this ensures that if there is a formError e.g. general BE error the keyboard tab focus is returned to the submit button post failed submission 
+    useEffect(() => {
+        if (!loading && formError) {
+            submitButtonRef.current?.focus();
+        }
+    }, [loading, formError]);
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
         const { name, value } = event.target;
 
+        //replace previous form data collected from form fields
         setFormData((prevFormData) => ({
             ...prevFormData,
             [name]: value
         }));
 
+        //clear previous frontend form field errors
         setErrors((prevFormErrors) => ({
             ...prevFormErrors,
             [name]: undefined
         }));
+
+        //clear previous general form field errors
+        setFormError(null);
     }
 
     async function handleSubmit(
@@ -146,6 +165,18 @@ export default function RegisterPage(): React.JSX.Element {
             });
 
             setErrors(fieldErrors);
+
+            //if name field has errored, retrieve its refs and move focus to it
+            if (fieldErrors.name) {
+                nameInputRef.current?.focus();
+            } else if (fieldErrors.email) {
+                emailInputRef.current?.focus();
+            } else if (fieldErrors.password) {
+                passwordInputRef.current?.focus();
+            } else if (fieldErrors.password_confirmation) {
+                passwordConfirmInputRef.current?.focus();
+            }
+
             return;
         }
 
@@ -191,6 +222,18 @@ export default function RegisterPage(): React.JSX.Element {
                 });
 
                 setErrors(fieldErrors);
+
+                //if name field has errored, retrieve its refs and move focus to it
+                if (fieldErrors.name) {
+                    nameInputRef.current?.focus();
+                } else if (fieldErrors.email) {
+                    emailInputRef.current?.focus();
+                } else if (fieldErrors.password) {
+                    passwordInputRef.current?.focus();
+                } else if (fieldErrors.password_confirmation) {
+                    passwordConfirmInputRef.current?.focus();
+                }
+
                 return;
             }
 
@@ -208,7 +251,7 @@ export default function RegisterPage(): React.JSX.Element {
             await refreshUser();
             router.push('/');
 
-        } catch (error) { 
+        } catch (error) {
             //NETWORK ERRORS: handles errors that cause execution inside the try block to throw an exception
             //main reason this runs is if the FE does not receive a response at all e.g BE not running
             //it also runs when a network connection fails, json parsing fails
@@ -221,113 +264,127 @@ export default function RegisterPage(): React.JSX.Element {
     }
 
     return (
-        <section>
+        <section className='mod-space-md'>
             <div className='cont'>
                 <div className='grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10'>
                     <div className="col-span-4 sm:col-span-7">
-                        <h1>Register</h1>
+                        <h1 className='h2 mb-15'>Register</h1>
 
                         <form onSubmit={handleSubmit} noValidate>
-                            {
-                                formError && (
-                                    <div>
-                                        <p role="alert">
-                                            {formError}
-                                        </p>
-                                    </div>
-                                )
-                            }
-                            <div>
+
+                            <div className='my-5'>
                                 <label
                                     htmlFor="name"
                                 >* Name</label>
                                 <input
+                                    ref={nameInputRef}
                                     id="name"
                                     name="name"
                                     type="text"
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
+                                    autoComplete="name"
                                     placeholder="e.g. Jane Doe"
                                     aria-invalid={Boolean(errors.name)}
                                     aria-describedby={errors.name ? 'name-error' : undefined}
+                                    className={errors.name || formError ? 'input--error' : ''}
                                 />
                                 {
                                     errors.name && (
-                                        <p id="name-error" role="alert">
-                                            {errors.name}
+                                        <p className="validation-msg validation-msg--error" id="name-error">
+                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.name}</span>
                                         </p>
                                     )
                                 }
                             </div>
 
-                            <div>
+                            <div className='my-5'>
                                 <label htmlFor="email">* Email</label>
                                 <input
+                                    ref={emailInputRef}
                                     id="email"
                                     name="email"
                                     type="email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
+                                    autoComplete="email"
                                     placeholder="e.g. janeDoe@gmail.com"
                                     aria-invalid={Boolean(errors.email)}
                                     aria-describedby={errors.email ? 'email-error' : undefined}
+                                    className={errors.email || formError ? 'input--error' : ''}
                                 />
                                 {
                                     errors.email && (
-                                        <p id="email-error" role="alert">
-                                            {errors.email}
+                                        <p className="validation-msg validation-msg--error" id="email-error">
+                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.email}</span>
                                         </p>
                                     )
                                 }
                             </div>
 
-                            <div>
+                            <div className='my-5'>
                                 <label htmlFor="password">* Password</label>
                                 <input
+                                    ref={passwordInputRef}
                                     id="password"
                                     name="password"
                                     type="password"
                                     value={formData.password}
                                     onChange={handleChange}
                                     required
+                                    autoComplete="new-password"
                                     placeholder="*********"
                                     aria-invalid={Boolean(errors.password)}
                                     aria-describedby={errors.password ? 'password-error' : undefined}
+                                    className={errors.password || formError ? 'input--error' : ''}
                                 />
                                 {
                                     errors.password && (
-                                        <p id="password-error" role="alert">
-                                            {errors.password}
+                                        <p className="validation-msg validation-msg--error" id="password-error">
+                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password}</span>
                                         </p>
                                     )
                                 }
                             </div>
 
-                            <div>
+                            <div className='my-5'>
                                 <label htmlFor="password_confirmation">* Confirm password</label>
                                 <input
+                                    ref={passwordConfirmInputRef}
                                     id="password_confirmation"
                                     name="password_confirmation"
                                     type="password"
                                     value={formData.password_confirmation}
                                     onChange={handleChange}
                                     required
+                                    autoComplete="new-password"
                                     placeholder="*********"
                                     aria-invalid={Boolean(errors.password_confirmation)}
                                     aria-describedby={errors.password_confirmation ? 'password_confirmation-error' : undefined}
+                                    className={errors.password_confirmation || formError ? 'input--error' : ''}
                                 />
                                 {
                                     errors.password_confirmation && (
-                                        <p id="password_confirmation-error" role="alert">
-                                            {errors.password_confirmation}
+                                        <p className="validation-msg validation-msg--error" id="password_confirmation-error">
+                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password_confirmation}</span>
                                         </p>
                                     )
                                 }
                             </div>
 
-                            <button type="submit" className='mt-5' disabled={loading}>{ loading ? 'Submitting' : 'Submit'}</button>
+                            {
+                                formError && (
+                                    <p role="alert" className="validation-msg validation-msg--error">
+                                        <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
+                                    </p>
+                                )
+                            }
+
+                            <button ref={submitButtonRef} type="submit" className='mt-5' disabled={loading}>
+                                {loading ? 'Submitting' : 'Submit'}
+                            </button>
                         </form>
                     </div>
                 </div>

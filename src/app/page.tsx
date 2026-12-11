@@ -54,6 +54,17 @@ export default async function Home({
           <div className="col-span-4 sm:col-span-7">
             <div>
               <h1 className="h1 mb-5">Chirps</h1>
+
+              <div className="my-5 border border-amber-400 p-3"     >
+                  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iusto id neque ipsa. <a href="#">a default anchor link style</a> Exercitationem quasi iure modi dolorum facere, autem consequatur labore asperiores nesciunt quis similique, quos deleniti? Nemo, unde sequi!</p>
+                  <br />
+                  <a href="#" className="a--btn">link looks like btn</a>
+                  <br /> <br />
+                  <a href="#" className="a--circle-btn"><span>1</span></a>
+                  <br /> <br />
+                  <a href="#" className="a--xlg">nav link</a>
+              </div>
+
               <p className="mb-5">
                 Showing {chirpsResponse.meta.from ?? 0} - {chirpsResponse.meta.to ?? 0}
                 {' '} of {chirpsResponse.meta.total} Chirps
@@ -78,7 +89,7 @@ export default async function Home({
                 //current_page determines which page is currently being displayed
                 chirpsResponse.meta.last_page > 1 && (
                   <nav aria-label="Chirp pagination">
-                    <p className="body w-full mb-3">
+                    <p className="w-full mb-3">
                       Page {chirpsResponse.meta.current_page} of {chirpsResponse.meta.last_page}
                     </p>
 

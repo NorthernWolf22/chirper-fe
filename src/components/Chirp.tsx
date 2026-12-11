@@ -28,7 +28,7 @@ export default function ChirpComp({ chirp }: ChirpCompProps): React.JSX.Element 
                         </Link>
                     </p>
                 </header>
-                <p className="body mt-3">{chirp.message}</p>
+                <p className="mt-3">{chirp.message}</p>
                 <ChirpActions chirp={chirp} />
             </div>
         </article>
