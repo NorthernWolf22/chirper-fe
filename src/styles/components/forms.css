@@ -19,3 +19,22 @@
         @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }    
 }
+
+
+
+@layer components {
+    /* Purpose: Use for all form inputs error state */
+    .input--error, .textarea--error {
+        @apply border-danger-600 bg-danger-50;
+        @apply hover:border-danger-600;
+        @apply focus-visible:ring-danger-600 focus-visible:ring-offset-danger-50;
+    }
+
+    .validation-msg {
+        @apply text-sm mt-1 flex justify-start items-center;
+    }
+
+    .validation-msg--error {
+        @apply text-danger-600;
+    }
+}

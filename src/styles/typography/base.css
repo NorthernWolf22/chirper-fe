@@ -2,38 +2,21 @@
 @layer base {
     body {
         /* applying font-inter custom tailwind class to the body means every element will inherit it, but you can still override this directly on a html tag */
-        @apply font-inter text-black bg-white;
+        @apply font-inter text-black;
     }
 
     p {
         @apply text-base;
     }
-
-    blockquote p { 
-        @apply before:content-["“"]; 
-    }
-
-    blockquote p { 
-        @apply after:content-["”"]; 
-    }
-
 }
 
 /* components is intended for styling re-usable classes to prevent repetition */
 @layer components {
-    .body-lg {
-        @apply text-lg font-normal text-black;
-    }
-
-    .body-lg--accent {
-        @apply text-lg font-normal text-brand-500;
-    }
-
     .h1 {
         @apply text-3xl md:text-4xl lg:text-5xl tracking-tight text-balance;
     }
 
-    .impact {
-        @apply font-league-gothic font-normal tracking-tight text-black;
+    .h2 {
+        @apply text-2xl md:text-3xl lg:text-4xl tracking-tight text-balance;
     }
 }

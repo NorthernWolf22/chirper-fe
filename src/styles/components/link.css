@@ -1,7 +1,6 @@
 /* base is intended for styling HTML elements */
 
 @layer base {
-
     /* Purpose: Use for an ordinary link */
     a {
         @apply inline underline text-base text-black transition-all duration-200 w-fit;
@@ -37,7 +36,7 @@
 
     /* Purpose: Use for navigation links */
     .a--xlg {
-        @apply w-full block py-1.5 px-2.5 text-black text-xl font-medium tracking-wide no-underline;
+        @apply w-full block py-1.5 px-2.5 text-black bg-transparent text-xl text-left font-medium tracking-wide no-underline;
         @apply hover:text-brand-500;
     }
 }

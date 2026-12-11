@@ -86,12 +86,12 @@ export default function ChirpActions({
                 <div>
                     { 
                         isOwner &&
-                        <p className='body mt-3 mb-1.5'>Are you sure you want to delete this chirp?</p>                    
+                        <p className='mt-3 mb-1.5'>Are you sure you want to delete this chirp?</p>                    
                     }
 
                     {
                         error && (
-                            <p className='body' role='alert'>{error}</p>
+                            <p role='alert'>{error}</p>
                         )
                     }
                     

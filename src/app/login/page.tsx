@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-
 import { useAuth } from '@/context/AuthContext';
 import { loginFormSchema, type LoginFormData } from '@/lib/validation';
 import { apiRequest, getCsrfCookie } from '@/lib/api';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
 
 //frontend form field errors
 type LoginFormErrors = Partial<Record<keyof LoginFormData, string>>;
@@ -18,7 +19,9 @@ type LaravelValidationResponse = {
 export default function LoginPage() {
     const router = useRouter();
     const { refreshUser } = useAuth();
-
+    const emailInputRef = useRef<HTMLInputElement>(null);
+    const submitButtonRef = useRef<HTMLButtonElement>(null);
+    const passwordInputRef = useRef<HTMLInputElement>(null);
     const [formData, setFormData] = useState<LoginFormData>({
         email: '',
         password: '',
@@ -27,6 +30,13 @@ export default function LoginPage() {
     const [errors, setErrors] = useState<LoginFormErrors>({}); //BE laravel 422, for BE error messages for specific form fields (e.g. user registers with email that does not exist).
     const [formError, setFormError] = useState<string | null>(null); //stores a general error message from the laravel BE (e.g. like unexpected server errors 500, (excludes 422 validation errors))
     const [loading, setLoading] = useState<boolean>(false);
+
+    //this ensures that if there is a formError e.g. 401 or a general BE error the keyboard tab focus is returned to the submit button post failed submission 
+    useEffect(() => {
+        if(!loading && formError) {
+            submitButtonRef.current?.focus();
+        }
+    }, [loading, formError]);
 
     function handleChange(event: React.ChangeEvent<HTMLInputElement>): void {
         const { name, value } = event.target;
@@ -37,11 +47,14 @@ export default function LoginPage() {
             [name]: value
         }));
 
-        //if use submits form with field errors, when they start typing again the field with errors is reset to undefined. 
+        //if user submits form with field errors, when they start typing again, the field with errors is reset to undefined. 
         setErrors((prevErrors) => ({
             ...prevErrors,
             [name]: undefined
         }));
+
+        //if user submits form with general errors, when they start typing again, the form errors field is reset to null. 
+        setFormError(null);
     };
 
 
@@ -65,6 +78,14 @@ export default function LoginPage() {
             });
 
             setErrors(fieldErrors);
+
+            //if email field has errored, retrieve its ref and move focus to it
+            if (fieldErrors.email) {
+                emailInputRef.current?.focus();
+            } else if (fieldErrors.password) { //if password field has errored, retrieve its ref and move focus to it
+                passwordInputRef.current?.focus();
+            }
+
             return;
         }
 
@@ -111,11 +132,19 @@ export default function LoginPage() {
                 });
 
                 setErrors(fieldErrors);
+
+                //if email field has errored, retrieve its ref and move focus to it
+                if (fieldErrors.email) {
+                    emailInputRef.current?.focus();
+                } else if (fieldErrors.password) { //if password field has errored, retrieve its ref and move focus to it
+                    passwordInputRef.current?.focus();
+                }
+
                 return;
             }
 
             //401 = laravel uses this for unsuccessful BE login attempts e.g. email & pw combination wrong
-            if(response.status === 401) {
+            if (response.status === 401) {
                 const errorData: { message: string } = await response.json(); //parses json response in to js
 
                 setFormError(errorData.message);
@@ -149,16 +178,17 @@ export default function LoginPage() {
     };
 
     return (
-        <section>
+        <section className='mod-space-md'>
             <div className='cont'>
                 <div className='grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10'>
                     <div className='col-span-4 sm:col-span-7'>
-                        <h1 className='h1'>Log in</h1>
+                        <h1 className='h2 mb-15'>Log in</h1>
 
                         <form onSubmit={handleSubmit} noValidate>
-                            <div>
-                                <label htmlFor="email">Email</label>
+                            <div className='my-5'>
+                                <label htmlFor="email">* Email</label>
                                 <input
+                                    ref={emailInputRef}
                                     id="email"
                                     name="email"
                                     type="email"
@@ -168,15 +198,20 @@ export default function LoginPage() {
                                     required
                                     aria-invalid={Boolean(errors.email)}
                                     aria-describedby={errors.email ? 'email-error' : undefined}
+                                    placeholder='e.g. janeDoe@gmail.com'
+                                    className={errors.email || formError ? 'input--error' : ''}
                                 />
                                 {errors.email && (
-                                    <p id="email-error" className='body'>{errors.email}</p>
+                                    <p className="validation-msg validation-msg--error" id="email-error">
+                                        <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.email}</span>
+                                    </p>
                                 )}
                             </div>
 
-                            <div>
-                                <label htmlFor="password">Password</label>
+                            <div className='my-5'>
+                                <label htmlFor="password">* Password</label>
                                 <input
+                                    ref={passwordInputRef}
                                     id="password"
                                     name="password"
                                     type="password"
@@ -186,18 +221,24 @@ export default function LoginPage() {
                                     required
                                     aria-invalid={Boolean(errors.password)}
                                     aria-describedby={errors.password ? 'password-error' : undefined}
+                                    placeholder='*********'
+                                    className={errors.password || formError ? 'input--error' : ''}
                                 />
                                 {errors.password && (
-                                    <p id="password-error" className='body'>{errors.password}</p>
+                                    <p className="validation-msg validation-msg--error" id="password-error">
+                                        <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password}</span>
+                                    </p>
                                 )}
                             </div>
 
                             {formError && (
-                                <p role="alert" className='body'>{formError}</p>
+                                <p role="alert" className="validation-msg validation-msg--error">
+                                    <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
+                                </p>
                             )}
 
-                            <button className="btn" type="submit" disabled={loading}>
-                                {loading ? 'Submitting...' : 'Submit'}
+                            <button ref={submitButtonRef} className="mt-5" type="submit" disabled={loading}>
+                                {loading ? 'Submitting' : 'Submit'}
                             </button>
                         </form>
                     </div>
