@@ -1,11 +1,14 @@
 "use client";
 
-import { SubmitEvent, ChangeEvent, JSX, useState } from "react";
+import { useEffect, useRef, SubmitEvent, ChangeEvent, JSX, useState } from "react";
 import { chirpFormSchema, type ChirpFormData } from "@/lib/validation";
 import type { Chirp } from "@/types/chirp";
 import { apiRequest, getCsrfCookie } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { LaravelValidationResponse } from "@/types/validation";
 
 type EditChirpFormProps = {
     chirp: Chirp;
@@ -16,19 +19,31 @@ export default function EditChirpForm({
 }: EditChirpFormProps): JSX.Element {
     const { refreshUser } = useAuth();
     const router = useRouter();
+    const msgInputRef = useRef<HTMLTextAreaElement>(null);
+    const updateButtonRef = useRef<HTMLButtonElement>(null);
     const [formData, setFormData] = useState<ChirpFormData>({
         message: chirp.message //Displays the existing chirp value so users can see the chirp text they are editing 
     });
     const [error, setError] = useState<string | null>(null); //stores FE zod errors
+    const [formError, setFormError] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
 
+    useEffect(() => {
+        if(!loading && formError) {
+            updateButtonRef.current?.focus();
+        }
+    }, [loading, formError]);
+
     function handleChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+        //updates the form fields state as user types in input
         setFormData({
             ...formData,
             message: event.target.value
         });
 
+        //if use submits form with field errors, when they start typing again the field with errors is reset to undefined.
         setError(null);
+        setFormError(null);
     }
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
@@ -41,10 +56,19 @@ export default function EditChirpForm({
             const firstError = validationResult.error.issues[0].message;
 
             setError(firstError);
+
+            //if the message field has a FE error, retrieve its ref and move focus to it
+            if (firstError) {
+                msgInputRef.current?.focus();
+            }
+
             return;
         }
 
+        //if FE form field validation succeeds clear error.
         setError(null);
+        //if BE field validation succeeds clear error.
+        setFormError(null);
         setLoading(true);
 
         try {
@@ -60,33 +84,53 @@ export default function EditChirpForm({
                 body: JSON.stringify(validationResult.data) //converts js to json
             });
 
+            //FIELD-SPECIFIC ERRORS: runs if the FE receives a response from the http request but status code indicates it was unsuccessful
+            //422 = laravel uses this for any BE validation failures
+            if (response.status === 422) {
+                //defines the shape of the BE errors
+                const errorData: LaravelValidationResponse = await response.json(); //parses json response in to js
+
+                const fieldError = errorData.errors.message?.[0] ?? "Please check your message and try again.";
+
+                setError(fieldError);
+
+                //if the message field has a FE error, retrieve its ref and move focus to it
+                if (fieldError) {
+                    msgInputRef.current?.focus();
+                }
+
+                return;
+            }
+
             //if the request received a response but the res indicated the request  was refused by laravel specifically for status 401 which indicates that the laravel session for the current authenticated user has timed out
-            if(response.status === 401) {
+            if (response.status === 401) {
                 //updates the user context to remove the authenticated user who has been timed out. 
                 await refreshUser();
-                
+
                 //informs the user that their session has expired.
-                setError('Your session has expired. Please log in again.');
+                setFormError('Your session has expired. Please log in again.');
                 return;
             }
 
-            //if the request received a response but the res indicated that the request was refused by laravel specifically for status 403 (forbidden) which nidicated that the user is authenticated but that they are not authorised to edit this chirp (it is not their chirp).
-            if(response.status === 403) {
+            //if the request received a response but the res indicated that the request was refused by laravel specifically for status 403 (forbidden) which idicated that the user is authenticated but that they are not authorised to edit this chirp (it is not their chirp).
+            if (response.status === 403) {
                 //informs the user that they cannot edit someone elses chirp.
-                setError('You are not authorised to edit this chirp.');
+                setFormError('You are not authorised to edit this chirp.');
+
                 return;
             }
 
-            //if a response is received but the update failed on the BE throw an error.
+            //if the request received a response but the res indicated the request was refused by laravel 
             if (!response.ok) {
-                throw new Error('Unable to update the chirp.');
+                setFormError('Unable to update the chirp.');
+                return;
             }
 
             router.push(`/chirps/${chirp.id}`); //if update is successful return the user to the original message
         } catch (error) {
             //if a network error occurs e.g. BE not running 
             console.log('Failed to update the chirp: ', error); //the real general error received from laravel is logged for the dev
-            setError('Unable to update your chirp. Please try again.'); //a general 'this didn't work' message is shown to the user
+            setFormError('Unable to update your chirp. Please try again.'); //a general 'this didn't work' message is shown to the user
         } finally {
             //loading resets to false after the try catch blocks have finished regardless of whether registration succeeds.
             setLoading(false);
@@ -95,9 +139,10 @@ export default function EditChirpForm({
 
     return (
         <form onSubmit={handleSubmit} noValidate>
-            <div>
-                <label htmlFor="message">Message:</label>
+            <div className="my-5">
+                <label htmlFor="message">* Message:</label>
                 <textarea
+                    ref={msgInputRef}
                     id="message"
                     name="message"
                     value={formData.message}
@@ -106,13 +151,39 @@ export default function EditChirpForm({
                     required
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'message-error' : undefined}
+                    className={error || formError ? "input--error" : ""}
                 />
                 {error && (
-                    <p id="message-error">{error}</p>
+                    <p
+                        id="message-error"
+                        className="validation-msg validation-msg--error"
+
+                    >
+                        <FontAwesomeIcon
+                            icon={faCircleExclamation}
+                            className="mr-2"
+                        />
+                        <span>{error}</span>
+                    </p>
                 )}
             </div>
-            <button className="btn mt-5" type="submit" disabled={loading}>
-                {loading ? 'Updating...' : 'Update'}
+
+            {formError && (
+                <p
+                    role="alert"
+                    className="validation-msg validation-msg--error"
+                >
+                    <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
+                </p>
+            )}
+
+            <button
+                ref={updateButtonRef}
+                className="mt-5"
+                type="submit"
+                disabled={loading}
+            >
+                {loading ? 'Updating' : 'Update'}
             </button>
         </form>
     );
