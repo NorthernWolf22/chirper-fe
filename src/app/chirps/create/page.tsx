@@ -2,20 +2,14 @@
 
 import { apiRequest, getCsrfCookie } from "@/lib/api";
 import { chirpFormSchema, type ChirpFormData } from "@/lib/validation";
-import { useEffect, useRef, useState } from "react";
+import { ChangeEvent, JSX, SubmitEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { useAuth } from "@/context/AuthContext";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { LaravelValidationResponse } from "@/types/validation";
 
-type LaravelValidationResponse = {
-    message: string;
-    errors: {
-        message?: string[];
-    }
-};
-
-export default function CreateChirpPage() {
+export default function CreateChirpPage(): JSX.Element {
     const { refreshUser } = useAuth();
     const router = useRouter();
     const msgInputRef = useRef<HTMLTextAreaElement>(null);
@@ -35,7 +29,7 @@ export default function CreateChirpPage() {
         }
     }, [loading, formError]);
 
-    function handleChange(event: React.ChangeEvent<HTMLTextAreaElement>): void {
+    function handleChange(event: ChangeEvent<HTMLTextAreaElement>): void {
         //updates the form fields state as user types in input
         setFormData({
             message: event.target.value
@@ -46,7 +40,7 @@ export default function CreateChirpPage() {
         setFormError(null);
     }
 
-    async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>): Promise<void> {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
         event.preventDefault();
 
         //passes the form data to zod schema to validate the fields on FE
@@ -68,6 +62,7 @@ export default function CreateChirpPage() {
 
         //if FE form field validation succeeds clear error. 
         setError(null);
+        //if BE field validation succeeds clear error.
         setFormError(null);
         setLoading(true);
 
