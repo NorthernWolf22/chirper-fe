@@ -195,7 +195,7 @@ export function Header(): JSX.Element {
                                                     ) : (
                                                         <ul className="flex">
                                                             <li className="mr-3">
-                                                                <button className="a--xlg" onClick={handleLogoutClick}>
+                                                                <button className="button--xlg" onClick={handleLogoutClick}>
                                                                     Logout
                                                                 </button>
                                                                 {
@@ -307,7 +307,7 @@ export function Header(): JSX.Element {
                                             ) : (
                                                 <ul>
                                                     <li className="mb-3">
-                                                        <button className="a--xlg" onClick={handleLogoutClick}>
+                                                        <button className="button--xlg" onClick={handleLogoutClick}>
                                                             Logout
                                                         </button>
                                                         {

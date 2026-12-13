@@ -4,6 +4,7 @@ import { getChirp } from '@/lib/chirps';
 import type { Chirp } from '@/types/chirp';
 import ChirpComp from '@/components/Chirp';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 
 type ChirpPageProps = {
     params: Promise<{
@@ -31,6 +32,10 @@ export default async function ChirpPage({
                         <h1 className="h2 mb-5">Chirp</h1>
 
                         <ChirpComp chirp={chirp} />
+
+                        <Link href="/" className='a--btn mt-5'>
+                            Back
+                        </Link>
                     </div>
                 </div>
             </div>
