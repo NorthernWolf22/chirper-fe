@@ -15,7 +15,7 @@
 
     /* Purpose: Use if you need a link but would like it to look like a button */
     .a--btn {
-        @apply inline-block no-underline ml-0 border-brand-700 bg-brand-700 py-2.5 px-12 text-white transition-colors duration-200;
+        @apply inline-block rounded-lg no-underline ml-0 border-brand-700 bg-brand-700 py-2.5 px-12 text-white transition-colors duration-200;
         @apply hover:bg-brand-500;
     }
 

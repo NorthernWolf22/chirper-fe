@@ -50,8 +50,8 @@ export default async function Home({
   return (
     <section className="mod-space-lg">
       <div className="cont">
-        <div className="grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10">
-          <div className="col-span-4 sm:col-span-7">
+        <div className="grid grid-cols-4 gap-4 md:grid-cols-12 md:gap-6 mb-10">
+          <div className="col-span-4 md:col-span-7">
             <div>
               <h1 className="h1 mb-5">Chirps</h1>
 
@@ -88,7 +88,7 @@ export default async function Home({
                         <Link
                           href="/?page=1"
                           aria-label="Go to first page"
-                          className="a--circle-btn mr-5"
+                          className="a--circle-btn mr-2 sm:mr-5"
                         >
                           <FontAwesomeIcon icon={faAnglesLeft} className="inline-block" width={20} height={20} />
                         </Link>
@@ -104,7 +104,7 @@ export default async function Home({
                         </Link>
                       )}
 
-                      <ul aria-label="Pagination pages" className="flex justify-center items-center mx-5">
+                      <ul aria-label="Pagination pages" className="flex justify-center items-center mx-2 sm:mx-5">
                         {pageNumbers.map((pageNumber: number): JSX.Element => (
                           <li key={pageNumber}>
                             <Link
@@ -139,7 +139,7 @@ export default async function Home({
                         <Link
                           href={`/?page=${chirpsResponse.meta.last_page}`}
                           aria-label="Go to last page"
-                          className="a--circle-btn ml-5"
+                          className="a--circle-btn ml-2 sm:ml-5"
                         >
                           <FontAwesomeIcon icon={faAnglesRight} className="inline-block" width={20} height={20} />
                         </Link>
