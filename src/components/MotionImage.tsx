@@ -3,8 +3,9 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import friends from "@/../public/friends.jpg";
+import { JSX } from "react";
 
-export default function MotionImage() {
+export default function MotionImage(): JSX.Element {
     return (
         <motion.div
             initial={{ opacity: 0 }} //elements initial state is invisible
@@ -14,7 +15,7 @@ export default function MotionImage() {
                 delay: 0.3, //0.3 seconds
                 ease: "easeInOut", //starts gradually, accelerates, then slows towards completion
             }}
-            className="relative aspect-square overflow-hidden max-w-[608px] mx-auto mt-5"
+            className="relative aspect-square overflow-hidden max-w-[608px] mx-auto"
         >
             <div className="relative aspect-square overflow-hidden max-w-[608px] mx-auto">
                 <Image
