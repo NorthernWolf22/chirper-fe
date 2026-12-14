@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 
 import { getChirp } from '@/lib/chirps';
 import type { Chirp } from '@/types/chirp';
-import ChirpComp from '@/components/Chirp';
+import ChirpComp from '@/components/ChirpFeed/Chirp';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 

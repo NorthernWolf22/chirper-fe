@@ -2,8 +2,11 @@ import type { Chirp } from "@/types/chirp";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrow } from '@fortawesome/free-solid-svg-icons';
 import Link from "next/link";
-import ChirpActions from "@/components/ChirpActions";
+import ChirpActions from "@/components/ChirpFeed/ChirpActions";
 import { JSX } from "react";
+import { motion } from "motion/react";
+import { chirpVariants } from "./ChirpMotionVariants";
+
 
 type ChirpCompProps = {
     chirp: Chirp;
@@ -11,7 +14,10 @@ type ChirpCompProps = {
 
 export default function ChirpComp({ chirp }: ChirpCompProps): JSX.Element {
     return (
-        <article className="relative my-8 rounded-md border border-gray-200 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.06)] hover:bg-gray-50">
+        <motion.article 
+            variants={chirpVariants}
+            className="relative my-8 rounded-md border border-gray-200 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.06)] hover:bg-gray-50"
+        >
             <header>
                 <p>
                     <Link 
@@ -45,6 +51,6 @@ export default function ChirpComp({ chirp }: ChirpCompProps): JSX.Element {
             <p className="mt-3">{chirp.message}</p>
 
             <ChirpActions chirp={chirp} />
-        </article>
+        </motion.article>
     );
 }

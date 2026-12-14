@@ -1,12 +1,13 @@
 import type { JSX } from "react";
 import { getChirps } from "@/lib/chirps";
 import type { Chirp, ChirpsResponse } from "@/types/chirp";
-import ChirpComp from "@/components/Chirp";
+import ChirpComp from "@/components/ChirpFeed/Chirp";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faAngleLeft, faAngleRight, faAnglesLeft, faAnglesRight, faCrow } from '@fortawesome/free-solid-svg-icons';
 import MotionImage from "@/components/MotionImage";
+import ChirpFeed from "@/components/ChirpFeed/ChirpFeed";
 
 
 //searchParams - this is a Next.js App Router page prop. It allows access to URL query parameters.
@@ -69,13 +70,7 @@ export default async function Home({
                 chirps.length === 0 ? (
                   <p>No chirps have been posted yet.</p>
                 ) : (
-                  <>
-                    {
-                      chirps.map((chirp: Chirp): JSX.Element => (
-                        <ChirpComp chirp={chirp} key={chirp.id} />
-                      ))
-                    }
-                  </>
+                  <ChirpFeed chirps={chirps} />
                 )
               }
 
