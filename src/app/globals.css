@@ -14,10 +14,10 @@
 
 /* COLOURS */
 @theme {
-  /* brand */
-  --color-brand-800: #0F5729;
-  --color-brand-700: #16833E;
-  --color-brand-500: #25DA67;   
+  /* brand */  
+  --color-brand-800: #065F46;
+  --color-brand-700: #065F46;
+  --color-brand-500: #16833E;
   --color-brand-300: #7CE9A4;
   --color-brand-200: #A8F0C2;
   --color-brand-100: #D3F8E1;  
