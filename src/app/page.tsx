@@ -6,6 +6,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faAngleLeft, faAngleRight, faAnglesLeft, faAnglesRight, faCrow } from '@fortawesome/free-solid-svg-icons';
+import Image from "next/image";
+import friends from "@/../public/friends.jpg";
 
 //searchParams - this is a Next.js App Router page prop. It allows access to URL query parameters.
 type HomeProps = {
@@ -48,20 +50,20 @@ export default async function Home({
   const chirps: Chirp[] = chirpsResponse.data;
 
   return (
-    <section className="mod-space-lg">
+    <section className="mod-space-md">
       <div className="cont">
         <div className="grid grid-cols-4 gap-4 md:grid-cols-12 md:gap-6 mb-10">
-          <div className="col-span-4 md:col-span-5 md:order-2 rounded-4xl h-fit p-0 md:p-7 text-black mb-10 md:mb-0">
-            <div className="mb-5">
-              <FontAwesomeIcon
-                icon={faCrow}
-                className="mr-5 inline-block text-brand-500"
-                size="2x"
+          <div className="col-span-4 md:col-span-5 md:order-2 rounded-4xl h-fit p-0 lg:p-5 text-black mb-10 md:mb-0">
+            <div className="relative aspect-square overflow-hidden max-w-[608px] mx-auto mt-5">
+              <Image
+                src={friends}
+                alt="Group of friends launging outside in the sun"
+                fill
+                className="rounded-2xl object-cover object-center"
               />
-              <h2 className="h2 inline-block">House rules</h2>
             </div>
-            <p className="tracking-wide">This platform thrives when people engage with one another respectfully. Before you chirp, remember that there's a real person on the other side of the screen. We welcome healthy discussion and differing viewpoints, but racism, sexism, discrimination, harassment, bullying and hateful or abusive content have no place here. Help us build a community where everyone can contribute with confidence and respect.</p>
           </div>
+
           <div className="col-span-4 md:col-span-7 md:order-1">
             <div>
               <h1 className="h1 mb-5">Chirps</h1>
