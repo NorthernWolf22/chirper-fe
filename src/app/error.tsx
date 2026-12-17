@@ -10,7 +10,6 @@ type ErrorProps = {
     reset: () => void;
 };
 
-
 //error - the error that was thrown.
 //The digest property is an optional identifier that extends the error type. Next.js can attach it to an error originating on the server.
 //In production, Next.js doesn't expose detailed server error information to the browser, partly for security reasons. The digest provides an identifier that can help correlate the error displayed in the browser with the corresponding server-side logs, it is not intended to display to the user.
@@ -19,6 +18,7 @@ export default function Error({
     error,
     reset,
 }: ErrorProps) {
+    console.log('Unable to load the chirps', error);
     return (
         <section className="mod-space-sm">
             <div className="cont">

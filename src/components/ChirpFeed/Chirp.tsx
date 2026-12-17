@@ -1,3 +1,5 @@
+"use client";
+
 import type { Chirp } from "@/types/chirp";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCrow } from '@fortawesome/free-solid-svg-icons';
@@ -5,7 +7,7 @@ import Link from "next/link";
 import ChirpActions from "@/components/ChirpFeed/ChirpActions";
 import { JSX } from "react";
 import { motion } from "motion/react";
-import { chirpVariants } from "./ChirpMotionVariants";
+import { chirpVariants } from "../../animations/chirpVariants";
 
 
 type ChirpCompProps = {

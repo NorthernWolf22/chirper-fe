@@ -7,9 +7,11 @@ import Link from "next/link";
 import { JSX, useEffect, useRef, useState } from "react";
 import { faBars, faX } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useRouter } from "next/navigation";
 
 export function Header(): JSX.Element {
-    const { user, loading, logout } = useAuth();
+    const router = useRouter();
+    const { user, logout } = useAuth();
     const wasNavOpen = useRef<boolean>(false);
     const [isNavOpen, setIsNavOpen] = useState<boolean>(false);
     const navRef = useRef<HTMLDivElement>(null);
@@ -134,6 +136,7 @@ export function Header(): JSX.Element {
         try {
             await logout();
             setIsNavOpen(false);
+            router.push('/');
         } catch (error) {
             console.error("Logout failed", error);
             setLogoutError("Unable to log out. Please try again.");
@@ -145,110 +148,98 @@ export function Header(): JSX.Element {
             <header className="mod-space-xsm relative">
                 <div className="cont">
                     <div className="grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6">
-                        {
-                            loading ? (
-                                <div className="col-span-4 sm:col-span-12" role="status">
-                                    <p>loading...</p>
-                                </div>
-                            ) : (
-                                <>
-                                    {/* LOGO */}
-                                    <div className="col-span-2 sm:col-span-3">
-                                        <div className="flex h-full items-center">
-                                            <Link href="/">
-                                                <Image
-                                                    src={chirperLogo}
-                                                    width={176}
-                                                    height={42}
-                                                    className="w-full auto max-w-42"
-                                                    alt="Geometric green Chirper logo"
-                                                />
-                                            </Link>
-                                        </div>
+                        {/* LOGO */}
+                        <div className="col-span-2 sm:col-span-3">
+                            <div className="flex h-full items-center">
+                                <Link href="/">
+                                    <Image
+                                        src={chirperLogo}
+                                        width={176}
+                                        height={42}
+                                        className="w-full auto max-w-42"
+                                        alt="Geometric green Chirper logo"
+                                    />
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* DESKTOP NAV */}
+                        <div className="hidden sm:col-span-9 sm:block">
+                            <div className="flex w-full items-center justify-end gap-6">
+                                {/* USER AVATAR */}
+                                {
+                                    user &&
+                                    <div className="bg-brand-500 p-3 rounded-full mr-5 relative w-10 h-10 flex justify-center items-center">
+                                        <div className="absolute">{user.name.split(" ").map(name => name[0]).join("")}</div>
                                     </div>
+                                }
+                                <nav aria-label="Primary navigation">
+                                    {
+                                        !user ? (
+                                            <ul className="flex">
+                                                <li className="mr-3">
+                                                    <Link href="/register" className="a--xlg" onClick={handleNavLinkClick}>
+                                                        Register
+                                                    </Link>
+                                                </li>
+                                                <li>
+                                                    <Link href="/login" className="a--xlg" onClick={handleNavLinkClick}>
+                                                        Login
+                                                    </Link>
+                                                </li>
+                                            </ul>
+                                        ) : (
+                                            <ul className="flex">
+                                                <li className="mr-3">
+                                                    <button className="button--xlg" onClick={handleLogoutClick}>
+                                                        Logout
+                                                    </button>
+                                                    {
+                                                        logoutError &&
+                                                        <p className="body px-2.5" role="alert">
+                                                            {logoutError}
+                                                        </p>
+                                                    }
+                                                </li>
+                                                <li>
+                                                    <Link href="/chirps/create" className="a--xlg" onClick={handleNavLinkClick}>
+                                                        Create Chirp
+                                                    </Link>
+                                                </li>
+                                            </ul>
+                                        )
+                                    }
+                                </nav>
+                            </div>
+                        </div>
 
-                                    {/* DESKTOP NAV */}
-                                    <div className="hidden sm:col-span-9 sm:block">
-                                        <div className="flex w-full items-center justify-end gap-6">
-                                            {/* USER AVATAR */}
-                                            {
-                                                user &&
-                                                <div className="bg-brand-500 p-3 rounded-full mr-5 relative w-10 h-10 flex justify-center items-center">
-                                                    <div className="absolute">{user.name.split(" ").map(name => name[0]).join("")}</div>
-                                                </div>
-                                            }
-                                            <nav aria-label="Primary navigation">
-                                                {
-                                                    !user ? (
-                                                        <ul className="flex">
-                                                            <li className="mr-3">
-                                                                <Link href="/register" className="a--xlg" onClick={handleNavLinkClick}>
-                                                                    Register
-                                                                </Link>
-                                                            </li>
-                                                            <li>
-                                                                <Link href="/login" className="a--xlg" onClick={handleNavLinkClick}>
-                                                                    Login
-                                                                </Link>
-                                                            </li>
-                                                        </ul>
-                                                    ) : (
-                                                        <ul className="flex">
-                                                            <li className="mr-3">
-                                                                <button className="button--xlg" onClick={handleLogoutClick}>
-                                                                    Logout
-                                                                </button>
-                                                                {
-                                                                    logoutError &&
-                                                                    <p className="body px-2.5" role="alert">
-                                                                        {logoutError}
-                                                                    </p>
-                                                                }
-                                                            </li>
-                                                            <li>
-                                                                <Link href="/chirps/create" className="a--xlg" onClick={handleNavLinkClick}>
-                                                                    Create Chirp
-                                                                </Link>
-                                                            </li>
-                                                        </ul>
-                                                    )
-                                                }
-                                            </nav>
-                                        </div>
+                        {/* MOBILE MENU BUTTON */}
+                        <div className="col-span-2 sm:hidden">
+                            <div className="flex justify-end">
+                                {/* USER AVATAR */}
+                                {
+                                    user &&
+                                    <div className="bg-brand-500 p-3 rounded-full mr-5 relative w-10 h-10 flex justify-center items-center">
+                                        <span className="absolute">{user.name.split(" ").map(name => name[0]).join("")}</span>
                                     </div>
-
-
-                                    {/* MOBILE MENU BUTTON */}
-                                    <div className="col-span-2 sm:hidden">
-                                        <div className="flex justify-end">
-                                            {/* USER AVATAR */}
-                                            {
-                                                user &&
-                                                <div className="bg-brand-500 p-3 rounded-full mr-5 relative w-10 h-10 flex justify-center items-center">
-                                                    <span className="absolute">{user.name.split(" ").map(name => name[0]).join("")}</span>
-                                                </div>
-                                            }
-                                            <button
-                                                ref={menuButtonRef}
-                                                type="button"
-                                                aria-label={isNavOpen ? "Close mobile navigation menu" : "Open mobile navigation menu"}
-                                                aria-expanded={isNavOpen}
-                                                aria-controls="mobile-navigation"
-                                                className="p-0.5 bg-transparent text-black hover:text-brand-500 sm:hidden"
-                                                onClick={handleNavClick}
-                                            >
-                                                <FontAwesomeIcon
-                                                    icon={faBars}
-                                                    aria-hidden="true"
-                                                    className="fa-2x"
-                                                />
-                                            </button>
-                                        </div>
-                                    </div>
-                                </>
-                            )
-                        }
-
+                                }
+                                <button
+                                    ref={menuButtonRef}
+                                    type="button"
+                                    aria-label={isNavOpen ? "Close mobile navigation menu" : "Open mobile navigation menu"}
+                                    aria-expanded={isNavOpen}
+                                    aria-controls="mobile-navigation"
+                                    className="p-0.5 bg-transparent text-black hover:text-brand-500 sm:hidden"
+                                    onClick={handleNavClick}
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faBars}
+                                        aria-hidden="true"
+                                        className="fa-2x"
+                                    />
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -260,12 +251,12 @@ export function Header(): JSX.Element {
                         <div className="cont">
                             <div className="grid grid-cols-4 gap-4 py-4 sm:grid-cols-12 sm:gap-6">
 
-                                <div 
-                                    ref={navRef}  
+                                <div
+                                    ref={navRef}
                                     role="dialog"
                                     aria-modal="true"
                                     aria-label="Mobile navigation menu"
-                                    className="col-span-4" 
+                                    className="col-span-4"
                                 >
                                     {/* CLOSE BUTTON */}
                                     <div className="flex justify-end">

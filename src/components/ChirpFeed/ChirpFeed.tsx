@@ -4,7 +4,7 @@ import { Chirp } from "@/types/chirp";
 import { motion } from "motion/react";
 import { JSX, useEffect, useState } from "react";
 import ChirpComp from "./Chirp";
-import { feedVariants } from "./ChirpMotionVariants";
+import { feedVariants } from "../../animations/chirpVariants";
 
 type ChirpFeedProps = {
     chirps: Chirp[];

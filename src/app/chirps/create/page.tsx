@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { LaravelValidationResponse } from "@/types/validation";
+import FadeInAnimation from "@/components/FadeInAnimation";
 
 export default function CreateChirpPage(): JSX.Element {
     const { refreshUser } = useAuth();
@@ -85,7 +86,7 @@ export default function CreateChirpPage(): JSX.Element {
                 //defines the shape of the BE errors
                 const errorData: LaravelValidationResponse = await response.json(); //parses json response in to js
 
-                const fieldError = errorData.errors.message?.[0] ?? "Please check your message and try again."; 
+                const fieldError = errorData.errors.message?.[0] ?? "Please check your message and try again.";
 
                 setError(fieldError);
 
@@ -129,60 +130,62 @@ export default function CreateChirpPage(): JSX.Element {
     }
 
     return (
-        <section className="mod-space-md">
-            <div className="cont">
-                <div className="grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10">
-                    <div className="col-span-4 sm:col-span-7">
-                        <h1 className="h2 mb-5">Create a Chirp</h1>
+        <FadeInAnimation>
+            <section className="mod-space-md">
+                <div className="cont">
+                    <div className="grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10">
+                        <div className="col-span-4 sm:col-span-7">
+                            <h1 className="h2 mb-5">Create a Chirp</h1>
 
-                        <form onSubmit={handleSubmit} noValidate>
-                            <div className="my-5">
-                                <label htmlFor="message">* Message:</label>
-                                <textarea
-                                    ref={msgInputRef}
-                                    id="message"
-                                    name="message"
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    maxLength={255}
-                                    required
-                                    aria-invalid={Boolean(error)}
-                                    aria-describedby={error ? 'message-error' : undefined}
-                                    placeholder="e.g. My first Chirp..."
-                                    className={error || formError ? 'input--error' : ''}
-                                />
-                                {error && (
-                                    <p
-                                        id="message-error"
-                                        className='validation-msg validation-msg--error'
-                                    >
-                                        <FontAwesomeIcon
-                                            icon={faCircleExclamation}
-                                            className="mr-2"
-                                        />
-                                        <span>{error}</span>
+                            <form onSubmit={handleSubmit} noValidate>
+                                <div className="my-5">
+                                    <label htmlFor="message">* Message:</label>
+                                    <textarea
+                                        ref={msgInputRef}
+                                        id="message"
+                                        name="message"
+                                        value={formData.message}
+                                        onChange={handleChange}
+                                        maxLength={255}
+                                        required
+                                        aria-invalid={Boolean(error)}
+                                        aria-describedby={error ? 'message-error' : undefined}
+                                        placeholder="e.g. My first Chirp..."
+                                        className={error || formError ? 'input--error' : ''}
+                                    />
+                                    {error && (
+                                        <p
+                                            id="message-error"
+                                            className='validation-msg validation-msg--error'
+                                        >
+                                            <FontAwesomeIcon
+                                                icon={faCircleExclamation}
+                                                className="mr-2"
+                                            />
+                                            <span>{error}</span>
+                                        </p>
+                                    )}
+                                </div>
+
+                                {formError && (
+                                    <p role="alert" className="validation-msg validation-msg--error">
+                                        <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
                                     </p>
                                 )}
-                            </div>
 
-                            {formError && (
-                                <p role="alert" className="validation-msg validation-msg--error">
-                                    <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
-                                </p>
-                            )}
-
-                            <button
-                                ref={submitButtonRef}
-                                className="mt-5"
-                                type="submit"
-                                disabled={loading}
-                            >
-                                {loading ? 'Posting' : 'Post'}
-                            </button>
-                        </form>
+                                <button
+                                    ref={submitButtonRef}
+                                    className="mt-5"
+                                    type="submit"
+                                    disabled={loading}
+                                >
+                                    {loading ? 'Posting' : 'Post'}
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </FadeInAnimation>
     );
 }
