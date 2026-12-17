@@ -157,7 +157,9 @@ export function Header(): JSX.Element {
                                         width={176}
                                         height={42}
                                         className="w-full auto max-w-42"
+                                        sizes="(min-width: 768px) 168px, 50vw"
                                         alt="Geometric green Chirper logo"
+                                        loading="eager"
                                     />
                                 </Link>
                             </div>
