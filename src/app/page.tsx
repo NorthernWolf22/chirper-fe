@@ -63,7 +63,9 @@ export default async function Home({
                   src={friends}
                   alt="Group of friends launging outside in the sun"
                   fill
+                  sizes="(max-width: 768px) 491px, 608px"
                   className="rounded-2xl object-cover object-center"
+                  priority
                 />
               </div>
             </FadeInAnimation>
