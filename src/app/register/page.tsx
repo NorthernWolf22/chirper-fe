@@ -1,12 +1,13 @@
 'use client';
 
 import { apiRequest, getCsrfCookie } from '@/lib/api';
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { ChangeEvent, JSX, SubmitEvent, useEffect, useRef, useState } from 'react';
 import { registerFormSchema, type RegisterFormData } from '@/lib/validation';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
+import FadeInAnimation from "@/components/FadeInAnimation";
 
 /*
 DEFINING THE TYPE OF THE REGISTER FORM'S DATA STATE
@@ -101,7 +102,7 @@ type LaravelValidationResponse = {
     errors: LaravelValidationErrors;
 };
 
-export default function RegisterPage(): React.JSX.Element {
+export default function RegisterPage(): JSX.Element {
     const router = useRouter();
     const { refreshUser } = useAuth(); //This gives the registration page access to the refreshUser function provided by your AuthProvider.
     const nameInputRef = useRef<HTMLInputElement>(null);
@@ -126,7 +127,7 @@ export default function RegisterPage(): React.JSX.Element {
         }
     }, [loading, formError]);
 
-    const handleChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
         const { name, value } = event.target;
 
         //replace previous form data collected from form fields
@@ -146,7 +147,7 @@ export default function RegisterPage(): React.JSX.Element {
     }
 
     async function handleSubmit(
-        event: React.SubmitEvent<HTMLFormElement>
+        event: SubmitEvent<HTMLFormElement>
     ): Promise<void> {
         event.preventDefault();
         setFormError(null); //clears any previous general error. 
@@ -264,132 +265,134 @@ export default function RegisterPage(): React.JSX.Element {
     }
 
     return (
-        <section className='mod-space-md'>
-            <div className='cont'>
-                <div className='grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10'>
-                    <div className="col-span-4 sm:col-span-7">
-                        <h1 className='h2 mb-15'>Register</h1>
+        <FadeInAnimation>
+            <section className='mod-space-md'>
+                <div className='cont'>
+                    <div className='grid grid-cols-4 gap-4 sm:grid-cols-12 sm:gap-6 mb-10'>
+                        <div className="col-span-4 sm:col-span-7">
+                            <h1 className='h2 mb-15'>Register</h1>
 
-                        <form onSubmit={handleSubmit} noValidate>
+                            <form onSubmit={handleSubmit} noValidate>
 
-                            <div className='my-5'>
-                                <label
-                                    htmlFor="name"
-                                >* Name</label>
-                                <input
-                                    ref={nameInputRef}
-                                    id="name"
-                                    name="name"
-                                    type="text"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                    autoComplete="name"
-                                    placeholder="e.g. Jane Doe"
-                                    aria-invalid={Boolean(errors.name)}
-                                    aria-describedby={errors.name ? 'name-error' : undefined}
-                                    className={errors.name || formError ? 'input--error' : ''}
-                                />
+                                <div className='my-5'>
+                                    <label
+                                        htmlFor="name"
+                                    >* Name</label>
+                                    <input
+                                        ref={nameInputRef}
+                                        id="name"
+                                        name="name"
+                                        type="text"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        required
+                                        autoComplete="name"
+                                        placeholder="e.g. Jane Doe"
+                                        aria-invalid={Boolean(errors.name)}
+                                        aria-describedby={errors.name ? 'name-error' : undefined}
+                                        className={errors.name || formError ? 'input--error' : ''}
+                                    />
+                                    {
+                                        errors.name && (
+                                            <p className="validation-msg validation-msg--error" id="name-error">
+                                                <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.name}</span>
+                                            </p>
+                                        )
+                                    }
+                                </div>
+
+                                <div className='my-5'>
+                                    <label htmlFor="email">* Email</label>
+                                    <input
+                                        ref={emailInputRef}
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required
+                                        autoComplete="email"
+                                        placeholder="e.g. janeDoe@gmail.com"
+                                        aria-invalid={Boolean(errors.email)}
+                                        aria-describedby={errors.email ? 'email-error' : undefined}
+                                        className={errors.email || formError ? 'input--error' : ''}
+                                    />
+                                    {
+                                        errors.email && (
+                                            <p className="validation-msg validation-msg--error" id="email-error">
+                                                <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.email}</span>
+                                            </p>
+                                        )
+                                    }
+                                </div>
+
+                                <div className='my-5'>
+                                    <label htmlFor="password">* Password</label>
+                                    <input
+                                        ref={passwordInputRef}
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        required
+                                        autoComplete="new-password"
+                                        placeholder="*********"
+                                        aria-invalid={Boolean(errors.password)}
+                                        aria-describedby={errors.password ? 'password-error' : undefined}
+                                        className={errors.password || formError ? 'input--error' : ''}
+                                    />
+                                    {
+                                        errors.password && (
+                                            <p className="validation-msg validation-msg--error" id="password-error">
+                                                <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password}</span>
+                                            </p>
+                                        )
+                                    }
+                                </div>
+
+                                <div className='my-5'>
+                                    <label htmlFor="password_confirmation">* Confirm password</label>
+                                    <input
+                                        ref={passwordConfirmInputRef}
+                                        id="password_confirmation"
+                                        name="password_confirmation"
+                                        type="password"
+                                        value={formData.password_confirmation}
+                                        onChange={handleChange}
+                                        required
+                                        autoComplete="new-password"
+                                        placeholder="*********"
+                                        aria-invalid={Boolean(errors.password_confirmation)}
+                                        aria-describedby={errors.password_confirmation ? 'password_confirmation-error' : undefined}
+                                        className={errors.password_confirmation || formError ? 'input--error' : ''}
+                                    />
+                                    {
+                                        errors.password_confirmation && (
+                                            <p className="validation-msg validation-msg--error" id="password_confirmation-error">
+                                                <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password_confirmation}</span>
+                                            </p>
+                                        )
+                                    }
+                                </div>
+
                                 {
-                                    errors.name && (
-                                        <p className="validation-msg validation-msg--error" id="name-error">
-                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.name}</span>
+                                    formError && (
+                                        <p role="alert" className="validation-msg validation-msg--error">
+                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
                                         </p>
                                     )
                                 }
-                            </div>
 
-                            <div className='my-5'>
-                                <label htmlFor="email">* Email</label>
-                                <input
-                                    ref={emailInputRef}
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                    autoComplete="email"
-                                    placeholder="e.g. janeDoe@gmail.com"
-                                    aria-invalid={Boolean(errors.email)}
-                                    aria-describedby={errors.email ? 'email-error' : undefined}
-                                    className={errors.email || formError ? 'input--error' : ''}
-                                />
-                                {
-                                    errors.email && (
-                                        <p className="validation-msg validation-msg--error" id="email-error">
-                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.email}</span>
-                                        </p>
-                                    )
-                                }
-                            </div>
-
-                            <div className='my-5'>
-                                <label htmlFor="password">* Password</label>
-                                <input
-                                    ref={passwordInputRef}
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    required
-                                    autoComplete="new-password"
-                                    placeholder="*********"
-                                    aria-invalid={Boolean(errors.password)}
-                                    aria-describedby={errors.password ? 'password-error' : undefined}
-                                    className={errors.password || formError ? 'input--error' : ''}
-                                />
-                                {
-                                    errors.password && (
-                                        <p className="validation-msg validation-msg--error" id="password-error">
-                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password}</span>
-                                        </p>
-                                    )
-                                }
-                            </div>
-
-                            <div className='my-5'>
-                                <label htmlFor="password_confirmation">* Confirm password</label>
-                                <input
-                                    ref={passwordConfirmInputRef}
-                                    id="password_confirmation"
-                                    name="password_confirmation"
-                                    type="password"
-                                    value={formData.password_confirmation}
-                                    onChange={handleChange}
-                                    required
-                                    autoComplete="new-password"
-                                    placeholder="*********"
-                                    aria-invalid={Boolean(errors.password_confirmation)}
-                                    aria-describedby={errors.password_confirmation ? 'password_confirmation-error' : undefined}
-                                    className={errors.password_confirmation || formError ? 'input--error' : ''}
-                                />
-                                {
-                                    errors.password_confirmation && (
-                                        <p className="validation-msg validation-msg--error" id="password_confirmation-error">
-                                            <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{errors.password_confirmation}</span>
-                                        </p>
-                                    )
-                                }
-                            </div>
-
-                            {
-                                formError && (
-                                    <p role="alert" className="validation-msg validation-msg--error">
-                                        <FontAwesomeIcon icon={faCircleExclamation} className="mr-2" /><span>{formError}</span>
-                                    </p>
-                                )
-                            }
-
-                            <button ref={submitButtonRef} type="submit" className='mt-5' disabled={loading}>
-                                {loading ? 'Submitting' : 'Submit'}
-                            </button>
-                        </form>
+                                <button ref={submitButtonRef} type="submit" className='mt-5' disabled={loading}>
+                                    {loading ? 'Submitting' : 'Submit'}
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-        </section>
+            </section>
+        </FadeInAnimation>
     );
 }

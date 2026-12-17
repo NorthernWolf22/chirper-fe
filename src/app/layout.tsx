@@ -5,6 +5,7 @@ import { League_Gothic } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { Header } from "@/components/Header";
+import Footer from "@/components/Footer";
 
 // It fetches Inter from Google Fonts.
 // It generates optimised font files (woff2).
@@ -42,6 +43,7 @@ export default function RootLayout({
           <main id="main-content">
             {children}
           </main>
+          <Footer />
         </AuthProvider>
       </body>
     </html>

@@ -9,6 +9,7 @@ export default function Error({
     error,
     reset,
 }: ErrorProps) {
+    console.log('Unable to load this chirp', error);
     return (
         <section className="mod-space-md">
             <div className="cont">
