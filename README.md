@@ -20,6 +20,7 @@
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-3E67B1?logo=zod&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer%20Motion-0055FF?logo=framer&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)
@@ -71,6 +72,13 @@
   <li><p><strong>Event Handling - </strong>Implemented event handlers for form submissions, user interactions, navigation controls and CRUD operations.</p></li>
 </ul>
 
+<h3>Zod</h3>
+<ul>
+  <li><p><strong>Schema-Based Validation - </strong>Created reusable Zod validation schemas to define validation rules for user registration, login and Chirp forms, ensuring consistent input validation across the application.</p></li>
+  <li><p><strong>Runtime Validation - </strong>Used Zod to validate form data at runtime with safeParse() before submitting requests to the Laravel API, helping prevent invalid data from being sent to the backend.</p></li>
+  <li><p><strong>Validation Error Handling - </strong>Processed Zod validation errors to identify invalid fields and display appropriate, field-specific feedback to users.</p></li>
+  <li><p><strong>TypeScript Integration - </strong>Integrated Zod with TypeScript using inferred types from validation schemas, reducing duplicated type definitions and keeping form data types aligned with validation rules.</p></li>
+</ul>
 
 <h3>Tailwind (Version 4)</h3>
 <ul>
