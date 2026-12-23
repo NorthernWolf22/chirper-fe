@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import chirperLogo from "@/../public/chirper-logo.svg";
+import { JSX } from "react";
 
-export default function Footer() {
+export default function Footer(): JSX.Element {
     return (
         <footer className="mod-space-xsm">
             <div className="cont">

@@ -19,11 +19,11 @@ export default function CreateChirpPage(): JSX.Element {
         message: ""
     });
 
-    const [error, setError] = useState<string | null>(null); //BE laravel error messages for specific form fields (e.g. fails message validation set on the BE.
-    const [formError, setFormError] = useState<string | null>(null);
-    const [loading, setLoading] = useState<boolean>(false);//runs while awaiting a response from the BE 
+    const [error, setError] = useState<string | null>(null); //Stores FE form field errors and BE laravel 422 form field errors
+    const [formError, setFormError] = useState<string | null>(null); //stores BE general error message or network errors from the laravel
+    const [loading, setLoading] = useState<boolean>(false);
 
-    //this ensures that if there is a formError e.g. 401 or a general BE error the keyboard tab focus is returned to the submit button post failed submission 
+    //if the form submission fails, the keyboard tab focus is returned to the submit button 
     useEffect(() => {
         if (!loading && formError) {
             submitButtonRef.current?.focus();
