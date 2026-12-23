@@ -1,4 +1,4 @@
-//This centralises communication with Laravel backend by creating a reusable API configuration.
+//This centralises communication with Laravel backend by creating a reusable API helper functions.
 
 //retrieve the environment variable
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -13,15 +13,16 @@ export { API_URL };
 
 
 //REQUEST THE CSRF COOKIE FROM LARAVEL
-//return type explicitly defined as a promise (because it is async) but also void because it doesn't return any data, it only obtains the cookies
 export async function getCsrfCookie(): Promise<void> {
-    //include - required because the front and back run on different origins (3000/8000) & it tells the browser to:
-    //accept cookies in the browsers cookie storage and send the relevant cookies with subsequent requests to Laravel 
+    //credentials include - required because the front and back run on different origins (3000/8000). It tells the browser to:
+    //accept and store cookies sent from the backend in the browsers cookie storage
+    //include browser cookies with subsequent requests to Laravel 
     const response = await fetch(`${API_URL}/sanctum/csrf-cookie`, {
         method: 'GET',
         credentials: 'include'
     });
 
+    //if a response from the http request is received but the request failed
     if(!response.ok) {
         throw new Error('Unable to retrieve the CSRF cookie.');
     }
@@ -29,7 +30,6 @@ export async function getCsrfCookie(): Promise<void> {
 
 
 //RETRIEVE XSRF-TOKEN FROM THE BROWSER
-//helper function
 export function getXsrfToken(): string | null {
     //document.cookie is a browser API (you can only call this from a client component)
     //it allows JS to read cookies stored in the browser that are HttpOnly (XSRF is, the session isn't)
@@ -45,9 +45,10 @@ export function getXsrfToken(): string | null {
         return null;
     }
 
+    //extract the token value
     const encodedToken = xsrfCookie.substring('XSRF-TOKEN='.length);
 
-    //like with postman tests the XSRF-TOKEN needs to be decoded (e.g. the three characters at the end %3D must be replaced with =)
+    //The XSRF-TOKEN needs to be decoded (e.g. the three characters at the end %3D must be replaced with =)
     return decodeURIComponent(encodedToken);
 }
 
@@ -56,11 +57,11 @@ export function getXsrfToken(): string | null {
 //endpoint - the laravel endpoint e.g. /chirp or /login
 //RequestInit - a built-in typescript type provided by the fetch API.
 //= {} - means the options parameter is optional
-//options: RequestInit = {} - toegether, it permits you to pass in fetch options like http methods, headers, body, credentials or cache
+//options: RequestInit = {} - together, it permits you to pass in fetch options like http methods, headers, body, credentials or cache
 export async function apiRequest(
     endpoint: string,
     options: RequestInit = {}
-): Promise<Response> { //the promise explicitly returns a response object  
+): Promise<Response> {
     //if a method was supplied within the options object, retrieve it, make the string uppercase. 
     //if no method was supplied use GET as the method.
     const method = options.method?.toUpperCase() ?? 'GET';

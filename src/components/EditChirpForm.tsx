@@ -24,10 +24,11 @@ export default function EditChirpForm({
     const [formData, setFormData] = useState<ChirpFormData>({
         message: chirp.message //Displays the existing chirp value so users can see the chirp text they are editing 
     });
-    const [error, setError] = useState<string | null>(null); //stores FE zod errors
-    const [formError, setFormError] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null); //Stores FE form field errors and BE laravel 422 form field errors
+    const [formError, setFormError] = useState<string | null>(null); //stores BE general error message or network errors from the laravel
     const [loading, setLoading] = useState<boolean>(false);
 
+    //restores focus to the update button if update fails
     useEffect(() => {
         if(!loading && formError) {
             updateButtonRef.current?.focus();
@@ -41,7 +42,7 @@ export default function EditChirpForm({
             message: event.target.value
         });
 
-        //if use submits form with field errors, when they start typing again the field with errors is reset to undefined.
+        //if user submits form with field errors, this resets the fields when they start to type again.
         setError(null);
         setFormError(null);
     }
@@ -49,6 +50,7 @@ export default function EditChirpForm({
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
         event.preventDefault();
 
+        //pass form data to zod for validation 
         const validationResult = chirpFormSchema.safeParse(formData);
 
         //if the form data does not successfully pass the zod validation
@@ -87,7 +89,6 @@ export default function EditChirpForm({
             //FIELD-SPECIFIC ERRORS: runs if the FE receives a response from the http request but status code indicates it was unsuccessful
             //422 = laravel uses this for any BE validation failures
             if (response.status === 422) {
-                //defines the shape of the BE errors
                 const errorData: LaravelValidationResponse = await response.json(); //parses json response in to js
 
                 const fieldError = errorData.errors.message?.[0] ?? "Please check your message and try again.";

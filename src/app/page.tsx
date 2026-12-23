@@ -169,7 +169,3 @@ export default async function Home({
     </section>
   );
 }
-
-//aria-current="page" identifies the currently selected page to assistive technologies.
-//aria-label provides a clear description of each link's purpose.
-//

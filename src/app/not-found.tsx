@@ -1,8 +1,9 @@
 //global not-found page renders when a user attempts to navigate to a dynamic route parameter that does not exist e.g. /chirps/create/does-not-exist
 
 import Link from "next/link";
+import { JSX } from "react";
 
-export default function NotFound() {
+export default function NotFound(): JSX.Element {
     return (
         <section className="mod-space-md">
             <div className="cont">

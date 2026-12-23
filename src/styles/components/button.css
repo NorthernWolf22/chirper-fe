@@ -21,6 +21,7 @@
     }
 }
 
+/* components is intended for styling re-usable classes to prevent repetition */
 @layer components {
     .button--xlg {
         @apply w-full block py-1.5 px-2.5 rounded-none text-black bg-transparent text-xl text-black text-left font-medium tracking-wide no-underline;

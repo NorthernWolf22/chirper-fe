@@ -1,7 +1,5 @@
-// this imports a function called Inter provided by next.js from google fonts
+import { Inter } from "next/font/google"; // this imports a function called Inter provided by next.js from google fonts
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { League_Gothic } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { Header } from "@/components/Header";
@@ -19,11 +17,6 @@ const inter = Inter({
   //}
 });
 
-const league_gothic = League_Gothic({
-  variable: "--font-league-gothic",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: "Chirper",
   description: "Social media application",
@@ -36,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     // apply the generated class to the html element e.g. class="__variable_abc123" making this class and therefore the inter font variable it contains globally accessible
-    <html lang="en" className={`${inter.variable} ${league_gothic.variable} scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} scroll-smooth`}>
       <body>
         <AuthProvider>
           <Header />

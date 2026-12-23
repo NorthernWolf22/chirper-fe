@@ -5,7 +5,6 @@
 @theme inline {
   /* Create a tailwind theme token called font-inter whose value comes from the css variable passed in to the html tag in the global layout file */
   --font-inter: var(--font-inter);
-  --font-league-gothic: var(--font-league-gothic);
 }
 
 /* After defining --color-brand-800 tailwind creates: text-brand-800, bg-brand-800, border-brand-800, fill-brand-800 and stroke-brand-800 */
@@ -25,11 +24,6 @@
   --color-danger-200: #F7A1A5;
   --color-danger-100: #FBD0D2;
   --color-danger-50: #FDE7E8;
-}
-
-/* BREAKPOINTS */
-@theme {
-  --breakpoint-xsm: 500px;
 }
 
 /* LAYOUTS */

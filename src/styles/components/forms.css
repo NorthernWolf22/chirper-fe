@@ -1,12 +1,10 @@
 /* base is intended for styling HTML elements. */
 
 @layer base {
-    /* Purpose: Use for all form labels */
     label {
         @apply block font-normal text-black mb-2;
     }
     
-    /* Purpose: Use for all form inputs */
     input {
         @apply w-full rounded-lg border border-gray-300 px-4 py-2.5 placeholder:text-gray-500;
         @apply hover:border-brand-500;
@@ -21,7 +19,7 @@
 }
 
 
-
+/* components is intended for styling re-usable classes to prevent repetition */
 @layer components {
     /* Purpose: Use for all form inputs error state */
     .input--error, .textarea--error {

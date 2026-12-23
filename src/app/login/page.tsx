@@ -28,8 +28,8 @@ export default function LoginPage(): JSX.Element {
         password: '',
     });
 
-    const [errors, setErrors] = useState<LoginFormErrors>({}); //BE laravel 422, for BE error messages for specific form fields (e.g. user registers with email that does not exist).
-    const [formError, setFormError] = useState<string | null>(null); //stores a general error message from the laravel BE (e.g. like unexpected server errors 500, (excludes 422 validation errors))
+    const [errors, setErrors] = useState<LoginFormErrors>({}); //Stores FE form field errors and BE laravel 422 form field errors
+    const [formError, setFormError] = useState<string | null>(null); //stores BE general error message or network errors from the laravel
     const [loading, setLoading] = useState<boolean>(false);
 
     //this ensures that if there is a formError e.g. 401 or a general BE error the keyboard tab focus is returned to the submit button post failed submission 
@@ -83,7 +83,7 @@ export default function LoginPage(): JSX.Element {
             //if email field has errored, retrieve its ref and move focus to it
             if (fieldErrors.email) {
                 emailInputRef.current?.focus();
-            } else if (fieldErrors.password) { //if password field has errored, retrieve its ref and move focus to it
+            } else if (fieldErrors.password) {
                 passwordInputRef.current?.focus();
             }
 
@@ -98,7 +98,6 @@ export default function LoginPage(): JSX.Element {
             //retrieve the CSRF cookie from Laravel
             await getCsrfCookie();
 
-            //make a http POST request to the login endpoint
             const response = await apiRequest('/login', {
                 method: 'POST',
                 headers: {
@@ -116,16 +115,7 @@ export default function LoginPage(): JSX.Element {
                 //defines the shape of the FE errors
                 const fieldErrors: LoginFormErrors = {};
 
-                //iterate over each property of the laravel BE errorData object. 
-                //Object.entries converts an object's enumerable properties into an array of key/value pairs so:
-                //this: { email: ['The email has already been taken.']} 
-                //becomes: { ['email', ['The email has already been taken.']] }
-
-                //[field, messages] is called array destructuring
-                //.forEach(([field, messages]) => iterates over those key/value pairs e.g. field/email  messages/'The email has already been taken.'
-                //if the value (messages) exists or it contains atleast one message
-                //fieldErrors[field as keyof RegisterFormData] = messages[0] is where it converts an array of strings in to a string.
-                //e.g. fieldErrors.email = 'The email has already been taken.';
+                //iterate over each property of the laravel BE errorData object converting its properties in to key value pairs and iterating over them
                 Object.entries(errorData.errors).forEach(([field, messages]) => {
                     if (messages && messages.length > 0) {
                         fieldErrors[field as keyof LoginFormData] = messages[0];
@@ -137,7 +127,7 @@ export default function LoginPage(): JSX.Element {
                 //if email field has errored, retrieve its ref and move focus to it
                 if (fieldErrors.email) {
                     emailInputRef.current?.focus();
-                } else if (fieldErrors.password) { //if password field has errored, retrieve its ref and move focus to it
+                } else if (fieldErrors.password) {
                     passwordInputRef.current?.focus();
                 }
 

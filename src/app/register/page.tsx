@@ -9,87 +9,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
 import FadeInAnimation from "@/components/FadeInAnimation";
 
-/*
-DEFINING THE TYPE OF THE REGISTER FORM'S DATA STATE
-Type RegisterFormData = {
-    name: string;
-    email: string;
-    password: string;
-    password_confirmation: string;
-}
-
-
-DEFINING THE TYPE OF THE FORM'S ERROR STATE
-When the RegisterFormErrors type is defined it looks like this: 
-type RegisterFormErrors = Partial<Record<keyof RegisterFormData, string[]>>;
-
-So why do we have the additional parts added around RegisterFormData when creating the type for RegisterFormErrors?
-
-This is needed because the original RegisterFormData type defined in the schema was created as an intersection type alias where all of the RegisterFormData properties were required but for the error state we need them to be optional. The additional code surrounding RegisterFormData is what makes the properties of the RegisterFormData optional, the end result looks like this:
----INTERSECTION TYPE ALIAS---
-type RegisterFormData = {
-  name?: string[];
-  email?: string[];
-  password?: string[];
-  password_confirmation?: string[];
-}
-
-Steps to make the RegisterFormData properties optional:
-
----STEP 1---
-KEYOF operator extracts the property names of an alias, producing a union of string literal types:
-  e.g. RegisterFormData type would be "name" | "email" | "password" | "password_confirmation"
-
----STEP 2---
-RECORD is a built-in TS utility type with this syntax:
-    type Record<K, V> = {
-    [P in K]: V;
-    }
-
-it creates an obj of key value pairs so RegisterFormData alias would be [firstName/Property in Key]: string/value. 
-Now it looks like this:
-{
-  name: string[];
-  email: string[]; //e.g. name: ['This email has already been taken.']
-  password: string[];
-  password_confirmation: string[];
-}
-
----STEP 3---
-PARTIAL another built in utility type with this syntax:
-type Partial<T> = {
-    [P in keyof T]?: T[P];
-}
-
-adding partial is equivalent to adding ? to each property name, making the property optional. 
-Now it looks like this:
-{
-  name?: string[];
-  email?: string[]; //e.g. name: ['This email has already been taken.']
-  password?: string[];
-  password_confirmation?: string[];
-}
-
-
-
-
-DEFINING THE TYPE OF THE LARAVEL RESPONSE
-Depending on the request, the laravel response object may have a message e.g. 'Form submitted successfully' or if it fails the BE validation it will have an errors object. Therefore the type for the laravel response looks like this:
-
-message: string;
-{
-  name?: string[];
-  email?: string[]; //e.g. name: ['This email has already been taken.']
-  password?: string[];
-  password_confirmation?: string[];
-}
-
-*/
-
-
-
-
-
 
 //frontend form field errors
 type RegisterFormErrors = Partial<Record<keyof RegisterFormData, string>>;
@@ -104,7 +23,7 @@ type LaravelValidationResponse = {
 
 export default function RegisterPage(): JSX.Element {
     const router = useRouter();
-    const { refreshUser } = useAuth(); //This gives the registration page access to the refreshUser function provided by your AuthProvider.
+    const { refreshUser } = useAuth();
     const nameInputRef = useRef<HTMLInputElement>(null);
     const emailInputRef = useRef<HTMLInputElement>(null);
     const passwordInputRef = useRef<HTMLInputElement>(null);
@@ -116,8 +35,8 @@ export default function RegisterPage(): JSX.Element {
         password: '',
         password_confirmation: ''
     })
-    const [errors, setErrors] = useState<RegisterFormErrors>({}); //BE laravel 422, for BE error messages for specific form fields (e.g. user registers with already registered email).
-    const [formError, setFormError] = useState<string | null>(null); //stores a general error message from the laravel BE (e.g. like unexpected server errors 500, (excludes 422 validation errors))
+    const [errors, setErrors] = useState<RegisterFormErrors>({}); //Stores FE form field errors and BE laravel 422 form field errors
+    const [formError, setFormError] = useState<string | null>(null); //stores BE general error message or network errors from the laravel
     const [loading, setLoading] = useState(false);
 
     //this ensures that if there is a formError e.g. general BE error the keyboard tab focus is returned to the submit button post failed submission 
@@ -152,11 +71,14 @@ export default function RegisterPage(): JSX.Element {
         event.preventDefault();
         setFormError(null); //clears any previous general error. 
 
+        //passes the form data to zod schema to validate the fields on FE
         const validationResult = registerFormSchema.safeParse(formData);
 
+        //if validation returned errors
         if (!validationResult.success) {
             const fieldErrors: RegisterFormErrors = {};
 
+            //iterates over each issue from the validation errors, for each field add the field with its associated zod error message as the value to the fieldErrors object.   
             validationResult.error.issues.forEach((issue) => {
                 const field = issue.path[0];
 
@@ -181,6 +103,7 @@ export default function RegisterPage(): JSX.Element {
             return;
         }
 
+        //clear previous errors upon successful validation
         setErrors({});
         setLoading(true);
 
@@ -206,16 +129,7 @@ export default function RegisterPage(): JSX.Element {
                 //defines the shape of the FE errors
                 const fieldErrors: RegisterFormErrors = {};
 
-                //iterate over each property of the laravel BE errorData object. 
-                //Object.entries converts an object's enumerable properties into an array of key/value pairs so:
-                //this: { email: ['The email has already been taken.']} 
-                //becomes: { ['email', ['The email has already been taken.']] }
-
-                //[field, messages] is called array destructuring
-                //.forEach(([field, messages]) => iterates over those key/value pairs e.g. field/email  messages/'The email has already been taken.'
-                //if the value (messages) exists or it contains atleast one message
-                //fieldErrors[field as keyof RegisterFormData] = messages[0] is where it converts an array of strings in to a string.
-                //e.g. fieldErrors.email = 'The email has already been taken.';
+                //iterate over each property of the laravel BE errorData object converting its properties in to key value pairs and iterating over them
                 Object.entries(errorData.errors).forEach(([field, messages]) => {
                     if (messages && messages.length > 0) {
                         fieldErrors[field as keyof RegisterFormData] = messages[0];

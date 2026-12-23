@@ -5,7 +5,6 @@
     a {
         @apply inline underline text-base text-black transition-all duration-200 w-fit;
         @apply hover:text-brand-500 hover:no-underline;
-        /* @apply focus-visible:outline-none focus-visible:shadow-[0_0_0_0.2rem_white,0_0_0_0.4rem_black]; */
         @apply focus-visible:outline-none focus-visible:no-underline focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2;
     }
 }

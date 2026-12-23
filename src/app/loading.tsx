@@ -1,9 +1,10 @@
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { JSX } from "react";
 
 //loading.tsx for displaying a loading UI while a page route's content is being rendered.
 //next.js autumatically recognises the file name and when the homepage is waiting for the async server component to receive a response from the getChirps request then Next.js can display the loading. 
 
-export default function Loading() {
+export default function Loading(): JSX.Element {
     return (
         <section className="mod-space-sm">
             <div className="cont">

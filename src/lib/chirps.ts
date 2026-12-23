@@ -10,13 +10,12 @@ export async function getChirps(page: number = 1): Promise<ChirpsResponse> {
         cache: 'no-store'//cache: no store - tells Next.js not to reuse a cached response, so the feed requests fresh data each time.
     })
 
-    //if you receive a response but it indicates that the request was unsuccessfull on the BE this throws an error which can be shown on the FE
+    //if you receive a response but it indicates that the request was unsuccessful on the BE this throws an error which can be shown on the FE
     if(!response.ok) {
         throw new Error('Failed to retrieve the chirps.');
     }
 
-    //takes the http request response and parses it from json in to js
-    const chirpsResponse: ChirpsResponse = await response.json();
+    const chirpsResponse: ChirpsResponse = await response.json(); //parse from json to js
     
     return chirpsResponse; //returns the entire chirps response including data, links and meta
 }
@@ -42,8 +41,7 @@ export async function getChirp(chirpId: string): Promise<Chirp | null> {
         throw new Error('Failed to retrieve the chirp.');
     }
 
-    //takes the http request response and parses it from json in to js
-    const chirpResponse: ChirpResponse = await response.json();
+    const chirpResponse: ChirpResponse = await response.json(); //parse from json to js
 
-    return chirpResponse.data;//the BE wraps the chirps in a data propertys
+    return chirpResponse.data;//returns a single chirp, the BE wraps the chirps in a data property
 } 

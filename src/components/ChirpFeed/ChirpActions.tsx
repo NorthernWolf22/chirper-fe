@@ -18,21 +18,20 @@ export default function ChirpActions({
     const { user, refreshUser } = useAuth();
     const router = useRouter();
     const [isConfirming, setIsConfirming] = useState<boolean>(false);
-    const [formError, setFormError] = useState<string | null>(null);
+    const [formError, setFormError] = useState<string | null>(null); //stores BE general error message or network errors from the laravel
     const [loading, setLoading] = useState<boolean>(false);
 
     //check if the current user's id matches the id of the user who created the original chirp. It can only be edited/deleted by the user who created it.
     const isOwner: boolean = user !== null && user.id === chirp.user.id;
-
-    //if the current user is not authorised to edit or delete the chirp return an empty fragment
 
     async function handleDelete(): Promise<void> {
         setFormError(null);
         setLoading(true);
 
         try {
+            //retrieve the CSRF cookie from Laravel
             await getCsrfCookie();
-
+ 
             const response = await apiRequest(`/chirps/${chirp.id}`, {
                 method: 'DELETE'
             })

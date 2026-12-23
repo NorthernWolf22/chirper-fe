@@ -2,7 +2,7 @@
 
 import { fadeVariants } from "@/animations/fadeInVariants";
 import {motion} from "motion/react";
-import { ReactNode } from "react";
+import { JSX, ReactNode } from "react";
 
 type FadeInAnimationProps = {
     children: ReactNode;
@@ -10,7 +10,7 @@ type FadeInAnimationProps = {
 
 export default function FadeInAnimation({
     children
-}: FadeInAnimationProps) {
+}: FadeInAnimationProps): JSX.Element {
     return(
         <motion.div
             variants={fadeVariants}

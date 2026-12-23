@@ -17,7 +17,7 @@ export default function ChirpFeed({
 }: ChirpFeedProps): JSX.Element {
     const [isMobile, setIsMobile] = useState<boolean | null>(null);
 
-    //
+    //determines if it is mobile or desktop 
     useEffect(() => {
         //matchMedia: detects whether the viewport matches your mobile breakpoint. The event listener also means the behaviour adjusts if someone resizes their browser.
         const mediaQuery = window.matchMedia("(max-width: 639px)");
